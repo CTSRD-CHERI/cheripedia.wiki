@@ -5,12 +5,12 @@ For people that have access to the Computer Laboratory network of the University
 
 ### Prerequisites
 
-- Have a University of Cambridge Raven account.
-- Have a Computer Laboratory account.
+- Have a University of Cambridge Raven account
+- Have a Computer Laboratory account
 - Have access to the `ctsrd-build` Jenkins
 - Install openocd
 - A build of [the `riscv-gnu-toolchain`](https://github.com/riscv/riscv-gnu-toolchain.git)
-- Be part of the `dialout` user group on cat.
+- Be part of the `dialout` user group on cat
 
 ### SSH in
 Get a Computer Laboratory kerberos token from within the University of Cambridge network (for example using the [VPN](https://help.uis.cam.ac.uk/service/network-services/remote-access/uis-vpn)). Make sure to replace `<crsid>` with your crsid:
