@@ -1,5 +1,3 @@
-# Getting Started with Toooba on VCU118
-
 This guide show you how to get started running FreeBSD on CHERI Toooba. Doing this in simulation take quite long, so this guide shows you how to run this on a VCU118.
 
 ## Using Cat
