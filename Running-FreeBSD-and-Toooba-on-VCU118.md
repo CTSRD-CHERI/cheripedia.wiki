@@ -1,9 +1,9 @@
 This guide show you how to get started running FreeBSD on CHERI Toooba. Doing this in simulation take quite long, so this guide shows you how to run this on a VCU118.
 
-## Using Cat
+# Using Cat
 For people that have access to the Computer Laboratory network of the University of Cambridge you can use the server `cat` which has a VCU118 attached to it.
 
-### Prerequisites
+## Prerequisites
 
 - Have a University of Cambridge Raven account
 - Have a Computer Laboratory account
@@ -12,7 +12,7 @@ For people that have access to the Computer Laboratory network of the University
 - A build of [the `riscv-gnu-toolchain`](https://github.com/riscv/riscv-gnu-toolchain.git)
 - Be part of the `dialout` user group on cat
 
-### SSH in
+## SSH in
 Get a Computer Laboratory kerberos token from within the University of Cambridge network (for example using the [VPN](https://help.uis.cam.ac.uk/service/network-services/remote-access/uis-vpn)). Make sure to replace `<crsid>` with your crsid:
 
 `$ kinit <crsid>@DC.CL.CAM.AC.UK`
@@ -25,7 +25,7 @@ Check that you are part of the `dialout` group by using the following command:
 
 `$ groups`
 
-### Download Requirements
+## Download Requirements
 
 Go to where you want your workspace to be. Download `cheri-build`:
 
@@ -40,7 +40,7 @@ $ mkdir vcu118/jenkins
 Download `design_1.bit`, `design_1.ltx`, `bbl-gfe-riscv64` and `kernel-riscv64.GFE-NODEBUG` from [the ctsrd-build Jenkins](
 https://ctsrd-build.cl.cam.ac.uk/job/CheriBSD-FPGA-hmka2-test/job/cheribsd-gfe-run-fpga/BITSTREAM=bluespec,label_exp=tiger/ws/) into the `vcu118/jenkins` folder.
 
-### Running on the FPGA
+## Running on the FPGA
 
 From the root of your toolchain folder use the following commands to run FreeBSD on Toooba on the VCU118. Make sure to replace `<path-to-toolchain>` with the actual path to your [RISC-V toolchain](https://github.com/riscv/riscv-gnu-toolchain) (by default this is `/opt/riscv`):
 ```
