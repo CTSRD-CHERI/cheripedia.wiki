@@ -1,5 +1,11 @@
 This guide show you how to get started running FreeBSD on CHERI Toooba. Doing this in simulation take quite long, so this guide shows you how to run this on a VCU118.
 
+# Machines with VCU118
+
+- `cat`: a beefy server
+- `cassia`: hmka2's desktop machine
+- `choisi`: jdw57's desktop machine
+
 # Using Cat
 For people that have access to the Computer Laboratory network of the University of Cambridge you can use the server `cat` which has a VCU118 attached to it.
 
