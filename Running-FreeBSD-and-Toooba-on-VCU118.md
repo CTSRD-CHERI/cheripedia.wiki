@@ -46,6 +46,9 @@ $ mkdir vcu118/jenkins
 Download `design_1.bit`, `design_1.ltx`, `bbl-gfe-riscv64` and `kernel-riscv64.GFE-NODEBUG` from [the ctsrd-build Jenkins](
 https://ctsrd-build.cl.cam.ac.uk/job/CheriBSD-FPGA-hmka2-test/job/cheribsd-gfe-run-fpga/BITSTREAM=bluespec,label_exp=tiger/ws/) into the `vcu118/jenkins` folder.
 
+If for some reason the build is currently unavailable, you can find an old working build located on `cat` in the following folder:
+`/local/scratch/mv380/vcu118/jenkins75`
+
 ## Running on the FPGA
 
 From the root of your toolchain folder use the following commands to run FreeBSD on Toooba on the VCU118. Make sure to replace `<path-to-toolchain>` with the actual path to your [RISC-V toolchain](https://github.com/riscv/riscv-gnu-toolchain) (by default this is `/opt/riscv`):
