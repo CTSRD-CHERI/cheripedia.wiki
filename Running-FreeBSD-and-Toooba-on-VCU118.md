@@ -2,21 +2,22 @@ This guide show you how to get started running FreeBSD on CHERI Toooba. Doing th
 
 # Machines with VCU118
 
-## Shared Servers:
+## Shared Servers
 - `cat`: a beefy server
 
-## Personal Desktops:
+## Personal Desktops
 - `cassia`: hmka2's desktop machine
 - `choisi`: jdw57's desktop machine
 
-# Using Cat
-For people that have access to the Computer Laboratory network of the University of Cambridge you can use the server `cat` which has a VCU118 attached to it.
-
-# Notes on Using Personal Desktops:
+# Notes on Using Personal Desktops
 
 * Please do not use/create scratch spaces on other people's personal desktops as this eats up their disk space.
 * Also, build things on other servers or your machines then _scp_ them into your home directory (i.e., do not build things on people's personal desktops).
 * To avoid contention, you may want to claim using a VCU118 machine on Slack and notify others when you are done with it.
+You can also check the currently active sessions on a machine using the `who` command.
+
+# Guide on Using Cat
+For people that have access to the Computer Laboratory network of the University of Cambridge you can use the server `cat` which has a VCU118 attached to it.
 
 ## Prerequisites
 
