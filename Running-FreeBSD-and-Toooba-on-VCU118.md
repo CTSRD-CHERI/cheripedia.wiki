@@ -61,7 +61,9 @@ If for some reason the build is currently unavailable, you can find an old worki
 
 ## Running on the FPGA
 
-From the root of your toolchain folder use the following commands to run FreeBSD on Toooba on the VCU118. Make sure to replace `<path-to-toolchain>` with the actual path to your [RISC-V toolchain](https://github.com/riscv/riscv-gnu-toolchain) (by default this is `/opt/riscv`):
+From the root of your toolchain folder use the following commands to run FreeBSD on Toooba on the VCU118. Make sure to replace `<path-to-toolchain>` with the actual path to your [RISC-V toolchain](https://github.com/riscv/riscv-gnu-toolchain) (by default this is `/opt/riscv`). 
+You may also need to change the location of `openocd` depending on where you have it installed.
+If `openocd` is in your path you can find out where it is located by running `$ which openocd`.
 ```
 $ cd cheribuild
 $ export PATH=/local/ecad/xilinx/Vivado/2019.1/bin:$PATH
