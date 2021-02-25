@@ -24,7 +24,8 @@ For people that have access to the Computer Laboratory network of the University
 - Have a University of Cambridge Raven account
 - Have a Computer Laboratory account
 - Have access to the `ctsrd-build` Jenkins
-- Install openocd
+- Install `openocd`
+- Install `python3` and the `pyserial` package
 - A build of [the `riscv-gnu-toolchain`](https://github.com/riscv/riscv-gnu-toolchain.git)
 - Be part of the `dialout` user group on cat
 
