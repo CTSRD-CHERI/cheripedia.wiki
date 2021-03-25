@@ -55,7 +55,7 @@ $ mkdir vcu118/jenkins
 ```
 
 Download `design_1.bit`, `design_1.ltx`, `bbl-gfe-riscv64` and `kernel-riscv64.GFE-NODEBUG` from [the ctsrd-build Jenkins](
-https://ctsrd-build.cl.cam.ac.uk/job/CheriBSD-FPGA-hmka2-test/job/cheribsd-gfe-run-fpga/BITSTREAM=bluespec,label_exp=tiger/ws/) into the `vcu118/jenkins` folder.
+https://ctsrd-build.cl.cam.ac.uk//job/cheribsd-gfe-run-fpga/BITSTREAM=bluespec,label_exp=tiger/ws/) into the `vcu118/jenkins` folder. Note: on 25 March 2021 this build was failing.
 
 If for some reason the build is currently unavailable, you can find an old working build located on `cat` in the following folder:
 `/local/scratch/mv380/vcu118/jenkins75`
