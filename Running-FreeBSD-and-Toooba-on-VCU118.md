@@ -54,8 +54,11 @@ $ mkdir vcu118
 $ mkdir vcu118/jenkins
 ```
 
-Download `design_1.bit`, `design_1.ltx`, `bbl-gfe-riscv64` and `kernel-riscv64.GFE-NODEBUG` from [the ctsrd-build Jenkins](
-https://ctsrd-build.cl.cam.ac.uk//job/cheribsd-gfe-run-fpga/BITSTREAM=bluespec,label_exp=tiger/ws/) into the `vcu118/jenkins` folder. Note: on 25 March 2021 this build was failing.
+Download `design_1.bit` and `design_1.ltx` from [the gfe-synth Jenkins job](https://ctsrd-build.cl.cam.ac.uk/job/gfe-synth/lastBuild/Implementation=bluespec_cheri,Px=P3/artifact/vivado/soc_bluespec_p3/soc_bluespec_p3.runs/impl_1/).
+Download `bbl-gfe-riscv64` for non-CHERI kernels or `bbl-gfe-riscv-purecap` for hybrid or purecap CHERI kernels from [the BBL Jenkins artifacts](https://ctsrd-build.cl.cam.ac.uk/job/BBL/job/cheri_purecap/lastSuccessfulBuild/artifact/).
+Look in the folder `artifacts-riscv64`, `artifacts-riscv64-hybrid` or `artifacts-riscv64-purecap` in [the CheriBSD-pipeline Jenkins job](https://ctsrd-build.cl.cam.ac.uk/job/CheriBSD-pipeline/job/dev/lastSuccessfulBuild/artifact/artifacts-riscv64-purecap/) to download your flavor of `kernel-riscv64*.CHERI-GFE-NODEBUG.xz`.
+You must decompress this kernel image with the following command `$ unxz kernel-riscv64*.CHERI-GFE-NODEBUG.xz`.
+Alternatively [this temporary link](https://ctsrd-build.cl.cam.ac.uk/job/cheribsd-gfe-run-fpga/Implementation=bluespec_cheri,Px=P3/ws/) points to a workspace with the purecap version of these files.
 
 If for some reason the build is currently unavailable, you can find an old working build located on `cat` in the following folder:
 `/local/scratch/mv380/vcu118/jenkins75`
@@ -68,9 +71,12 @@ If `openocd` is in your path you can find out where it is located by running `$ 
 ```
 $ cd cheribuild
 $ export PATH=/local/ecad/xilinx/Vivado/2019.1/bin:$PATH
-$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64 --kernel ../vcu118/jenkins/kernel-riscv64.GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd
+$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd
 ```
 
 You should be using Vivado 2019.1 for this. Using an older version of Vivado is likely to produce errors.
 
 Once you get the picocom prompt, you can start running regular Unix commands. Congratulations, you're running FreeBSD on the VCU118!
+
+## Hints with errors
+If the content on this wiki page becomes stale you might be able to check the `Execute Shell` part of [the cheribsd-gfe-run-fpga Jenkins job](https://ctsrd-build.cl.cam.ac.uk/job/cheribsd-gfe-run-fpga/configure).
