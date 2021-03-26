@@ -62,7 +62,7 @@ You must decompress this kernel image with the following command `$ unxz kernel-
 If for some reason the build is currently unavailable, you can find an old working build located on `cat` in the following folder:
 `/local/scratch/mv380/vcu118/jenkins75`
 
-## Running on the FPGA
+## Reprogramming and Running on the FPGA
 
 From the root of your toolchain folder use the following commands to run FreeBSD on Toooba on the VCU118. Make sure to replace `<path-to-toolchain>` with the actual path to your [RISC-V toolchain](https://github.com/riscv/riscv-gnu-toolchain) (by default this is `/opt/riscv`). 
 You may also need to change the location of `openocd` depending on where you have it installed.
@@ -76,6 +76,17 @@ $ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/j
 You should be using Vivado 2019.1 for this. Using an older version of Vivado is likely to produce errors.
 
 Once you get the picocom prompt, you can start running regular Unix commands. Congratulations, you're running FreeBSD on the VCU118!
+
+## Running without Reprogramming
+In order to run a new kernel but without reprogramming the FPGA, use the following command:
+```
+$ ./vcu118-run.py --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.CHERI-GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd
+```
+
+Also, you can just connect to the VCU118 as it is currently running with the following command:
+```
+$ ./vcu118-run.py console
+```
 
 ## Hints with errors
 If the content on this wiki page becomes stale you might be able to check the `Execute Shell` part of [the cheribsd-gfe-run-fpga Jenkins job](https://ctsrd-build.cl.cam.ac.uk/job/cheribsd-gfe-run-fpga/configure).
