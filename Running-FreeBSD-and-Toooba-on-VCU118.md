@@ -70,7 +70,7 @@ If `openocd` is in your path you can find out where it is located by running `$ 
 ```
 $ cd cheribuild
 $ export PATH=/local/ecad/xilinx/Vivado/2019.1/bin:$PATH
-$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd
+$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.CHERI-GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd
 ```
 
 You should be using Vivado 2019.1 for this. Using an older version of Vivado is likely to produce errors.
