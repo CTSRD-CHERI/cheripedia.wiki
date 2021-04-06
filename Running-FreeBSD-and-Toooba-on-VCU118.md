@@ -70,8 +70,10 @@ If `openocd` is in your path you can find out where it is located by running `$ 
 ```
 $ cd cheribuild
 $ export PATH=/local/ecad/xilinx/Vivado/2019.1/bin:$PATH
-$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.CHERI-GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd
+$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.CHERI-GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd --num-cores <cores-in-bitfile>
 ```
+
+(where `<cores-in-bitfile>` is likely 2 for CHERI-Toooba and 1 for everything else)
 
 You should be using Vivado 2019.1 for this. Using an older version of Vivado is likely to produce errors.
 
@@ -80,7 +82,7 @@ Once you get the picocom prompt, you can start running regular Unix commands. Co
 ## Running without Reprogramming
 In order to run a new kernel but without reprogramming the FPGA, use the following command:
 ```
-$ ./vcu118-run.py --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.CHERI-GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd
+$ ./vcu118-run.py --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.CHERI-GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd --num-cores <cores-in-bitfile>
 ```
 
 Also, you can just connect to the VCU118 as it is currently running with the following command:
