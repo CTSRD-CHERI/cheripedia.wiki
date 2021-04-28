@@ -77,6 +77,8 @@ $ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/j
 
 You should be using Vivado 2019.1 for this. Using an older version of Vivado is likely to produce errors.
 
+On `choisi` vivado can be found in this path instead: `/local/scratch/jdw57/Xilinx/Vivado/2019.1/bin`
+
 Once you get the picocom prompt, you can start running regular Unix commands. Congratulations, you're running FreeBSD on the VCU118!
 
 ## Running without Reprogramming
