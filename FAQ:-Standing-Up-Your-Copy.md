@@ -11,7 +11,7 @@ I did not know about it when I was setting up, but there is a `--force` option t
 Output from my terminal:
 
 ```
-$ sudo apt-get install libtool pkg-config clang bison cmake ninja-build samba flex texinfo libarchive-dev libglib2.0-dev libpixman-1-dev  libbz2-dev  libarchive-tools
+$ sudo apt-get install libtool pkg-config clang bison cmake ninja-build samba flex texinfo libarchive-dev libglib2.0-dev libpixman-1-dev libbz2-dev  libarchive-tools libexpat1-dev
 
 $ mkdir ~/cheri
 
