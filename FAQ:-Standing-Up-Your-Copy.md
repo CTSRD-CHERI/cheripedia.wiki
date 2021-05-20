@@ -20,7 +20,11 @@ $ git clone https://github.com/CTSRD-CHERI/cheribuild ~/cheri/cheribuild
 
 ## Can I set up it on Windows?
 
-Well, no not really.  Your best bet is to run the Qemu setup in a VM. The team thinks Cygwin or WSL might work, maybe, but they have never tried it and no one has any plans to either.  Perhaps a place to contribute if you are a Windows programmer?
+Well, no not really.  Your best bet is to run the Qemu setup in a VM.
+
+Cheribuild can successfully build and run the `riscv64-purecap` and `fvp-morello-purecap` targets on Ubuntu 20.04 running on WSL2 (tested with Windows 10 Pro build 19042.985 and the provided Linux 5.4 kernel in May 2021). For the most part, getting started works as it would on any other Ubuntu 20.04 system. _However,_ you may encounter some issues as you learn and experiment. For example, some tests for the modified `qemu` may not run properly because WSL2 does not yet fully support nested virtualization out of the box.
+
+It's possible Cygwin or WSL1 might work too, maybe, but no one has tried it. This could be an interesting area to contribute if you have experience with those tools!
 
 ## How do I start/stop Qemu CheriBSD?
 
