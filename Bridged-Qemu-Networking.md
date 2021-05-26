@@ -35,7 +35,7 @@ In broad strokes, we're going to:
       net.link.tap.up_on_open=1
       ```
 
-   2. add a devd rule to `/etc/devd.conf` to control ownership of the TAP device.  Replace `user` with your username on the VM.  If you routinely run everything as root (which we cannot recommend), you can skip this step.
+   2. add a devd rule to `/etc/devd.conf` to control ownership of the TAP device.  Replace `user` with your username on the host.  If you routinely run everything as root (which we cannot recommend), you can skip this step.
 
       ```
       attach 100 {
@@ -53,7 +53,7 @@ In broad strokes, we're going to:
       ifconfig bridge0 addm tap0
       ```
 
-   Again I suggest rebooting to verify that everything is still functional and iterating until that's so.
+   Again I suggest rebooting to verify that everything is still functional and iterating until that's so.  (`ls -l /dev/tap*` should show a `/dev/tap0` owned by your user.)
 
 # Step 5: Running qemu guests with TAP networking
 
@@ -63,4 +63,4 @@ Now that the host OS is ready, we can run the guest with networking via this new
    .../cheribuild.py run-riscv64-purecap --run/extra-options="-netdev tap,id=tapnet,ifname=tap0,script=no,downscript=no -device virtio-net-pci,netdev=tapnet,mac=52:54:AA:BB:CC:DD"
    ```
 
-The guest should automatically bring up DHCP on `vtnet0` and `vtnet1` both (that is, on the qemu user network *and* the TAP network).
+The guest should automatically bring up DHCP on `vtnet0` and `vtnet1` both (that is, on the qemu SLiRP network *and* the TAP network).
