@@ -86,7 +86,7 @@ For working in the CheriBSD kernel, remote gdb debugging is the way to go. You�
 
 For me, this tends to be fragile, and you’ll need to be _very_ close attention to the directions that cheribuild spits out for attaching the debugger to the kernel or userland. Very, very close attention. I personally use two terminals side by side when setting it up.  
 
-For working *on* CheriBSD, in userspace, gdb is present, but not built by default. You’ll need to add an extra flag to the starting incantation.  Please check the Cheribuild documentation for the latest details.  Ultimately, you’ll be interested in running gdb-run.sh, which will start a program in GDB and print a backtrace once it stops, which can save a lot of your sanity.
+For working *on* CheriBSD, in userspace, gdb is present and built by default with `python cheribuild.py -d run-<architecture>`. Check the Cheribuild documentation for the latest details. Ultimately, you’ll be interested in running gdb-run.sh, which will start a program in GDB and print a backtrace once it stops, which can save a lot of your sanity.
 
 The CHERI-RISC-V kernel debugger invocation is: 
 ```
