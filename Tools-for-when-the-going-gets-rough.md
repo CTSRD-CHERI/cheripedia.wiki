@@ -40,4 +40,4 @@ Sometimes it's convenient to be able to turn a series of bytes into an instructi
 
 * For Morello, with `$MORELLOSDK` pointing analogously (e.g., `~/cheri/out/morello-sdk`):
 
-      echo '.4byte 0xAABBCCDD' | $MORELLOSDK/bin/llvm-mc -triple aarch64 -filetype=obj | $MORELLOSDK/bin/llvm-objdump -d - --mattr=+morello
+      echo '.inst 0xAABBCCDD' | $MORELLOSDK/bin/llvm-mc -triple aarch64 -filetype=obj --mattr=+morello | $MORELLOSDK/bin/llvm-objdump -d - --mattr=+morello
