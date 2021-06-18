@@ -108,13 +108,13 @@ cp /etc/ssh/ssh_host_rsa_key.pub /root/.ssh/authorized_keys
 cat /etc/ssh/ssh_host_rsa_key
 ```
 
-Save the output of 'cat' (the private key) on the host machine (e.g. as ../key.txt) and
+Save the output of 'cat' (the private key) on the host machine (e.g. as key.txt) and
 
-`chmod 600 ../key.txt`
+`chmod 600 key.txt`
 
 Then on the host:
 
-`scp -r -i ../key.txt <host_source_dir> root@10.88.88.2:/<fpga_target_dir>`
+`scp -r -i key.txt <host_source_dir> root@10.88.88.2:/tmp`
 
 ## Hints with errors
 If the content on this wiki page becomes stale you might be able to check the `Execute Shell` part of [the cheribsd-gfe-run-fpga Jenkins job](https://ctsrd-build.cl.cam.ac.uk/job/cheribsd-gfe-run-fpga/configure).
