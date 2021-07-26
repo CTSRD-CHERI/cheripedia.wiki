@@ -97,3 +97,6 @@ The CHERI-MIPS (kernel) debugger invocation is:
 ```
 $ ./cheri/cheribuild/cheribuild.py -d gdb-native disk-image-mips64-purecap run-mips64-purecap --wait-for-debugger
 ```
+
+***
+The first version of this appeared [on Allison Naaktgeboren's page](https://www.allisonnaaktgeboren.com/planting-your-cheri-tree-advice-for-getting-started-with-cheri-cheribsd/).
