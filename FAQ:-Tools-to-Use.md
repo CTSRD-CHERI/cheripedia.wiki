@@ -27,3 +27,6 @@ Cheribuild, qemu, and various other bits largely live and run out of your termin
 ### Git & Github
 
 As I mentioned earlier, the [CHERI main github page](https://github.com/CTSRD-CHERI) is a bit overwhelming. However, the documentation on the build system is very good, Alex has done a stellar job, and can be found on [Cheribuild github](https://github.com/CTSRD-CHERI/cheribuild). If you are interested in CheriBSD, then of course you should also check out the [CheriBSD github](https://github.com/CTSRD-CHERI/cheribsd).
+
+***
+The first version of this appeared [on Allison Naaktgeboren's page](https://www.allisonnaaktgeboren.com/planting-your-cheri-tree-advice-for-getting-started-with-cheri-cheribsd/).
