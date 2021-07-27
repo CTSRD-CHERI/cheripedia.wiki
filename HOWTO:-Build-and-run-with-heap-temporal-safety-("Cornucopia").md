@@ -44,6 +44,7 @@ cat > ~/.config/cornucopia-cheribuild.json <<HERE
   "cheribsd-riscv64-purecap/build-directory" : "~/cheri/build-cornucopia/cheribsd-riscv64-purecap-build",
   "cheribsd-riscv64-purecap/install-directory" : "~/cheri/output-cornucopia/rootfs-riscv64-purecap",
   "disk-image-riscv64-purecap/path": "~/cheri/output-cornucopia/cheribsd-riscv64-purecap.img",
+  "disk-image-mfs-root-riscv64-purecap/path": "~/cheri/output-cornucopia/cheribsd-mfs-root-riscv64-purecap.img",
 
   "cheribsd-riscv64-purecap/build-options": [ "-DWITH_CHERI_CAPREVOKE", "-DWITH_DLMALLOC" ],
   "cheribsd-riscv64-purecap/kernel-config": "CHERI-CAPREVOKE-QEMU",
@@ -59,7 +60,7 @@ Create a symlink to `cheribuild` that will grab the above config file by default
 
 Run the following shell command to grab the appropriate branch of CheriBSD:
 ```
-git clone --depth 1 -b caprevoke https://github.com/CTSRD-CHERI/cheribsd.git ~/cheri/cheribsd-cornucopia
+git clone --no-tags --depth 1 -b caprevoke https://github.com/CTSRD-CHERI/cheribsd.git ~/cheri/cheribsd-cornucopia
 ```
 
 Switch to the `dev` branch of CHERI `qemu` to pick up support of requisite architectural features (until mainline includes https://github.com/CTSRD-CHERI/qemu/pull/117).  This should not be very disruptive, and the relative complexity of telling `cheribuild` that we have two `qemu`s around outweighs the little risk of disruption (nwf thinks, optimistically).
@@ -77,7 +78,9 @@ Armed with that, we can ask `cheribuild` to make CheriBSD for us.
 
 If an alternate kernel configuration is desired, e.g. to disable revocation statistics collection, override `cheribsd-riscv64-purecap/kernel-config` on the command line (or change the `cheribuild.json` file, above, to make it the new default).
 
-# Part 2: Run CheriBSD with Cornucopia under Qemu
+# Part 2: Run CheriBSD with Cornucopia
+
+# Part 2.1: Under Qemu
 
 Having built and installed CheriBSD, we can now run it.  I suggest passing the `ephemeral` flag so that the disk image does not need to be rebuilt or `fsck`ed between runs.
 ```
@@ -85,6 +88,20 @@ Having built and installed CheriBSD, we can now run it.  I suggest passing the `
 ```
 
 If all's gone well, you should reach a `login:` prompt, perhaps a little more slowly than without Cornucopia support.
+
+# Part 2.2: On a VCU118
+
+We can also build a kernel for use with a VCU118 running a CHERI-RISC-V soft core/SoC.
+Create the MFS image:
+```
+~/cheri/cheribuild/cornucopia-cheribuild.py disk-image-mfs-root-riscv64-purecap
+```
+and build a kernel:
+```
+~/cheri/cheribuild/cornucopia-cheribuild.py cheribsd-riscv64-purecap --skip-buildworld --skip-install --cheribsd-riscv64-purecap/kernel-config=CHERI-CAPREVOKE-STATS-GFE-MFS-ROOT --cheribsd-riscv64-purecap/mfs-root=~/cheri/output-cornucopia/cheribsd-mfs-root-riscv64-purecap.img
+```
+
+The resulting `kernel` and `kernel.full` images will be in `~cheri/build-cornucopia/cheribsd-riscv64-purecap-build/**/riscv.riscv64c/sys/CHERI-CAPREVOKE-STATS-GFE-MFS-ROOT/kernel{,full}`.  The use of `**` is meant to convey a multi-directory glob, a la zsh (there is only one match here, but it depends on the expansion of `~`).  Use those instead of the mainline versions when loading the VCU118 and you should be all set.
 
 # Part 3.1: Interacting with Cornucopia, In-Tree Allocator Edition
 
