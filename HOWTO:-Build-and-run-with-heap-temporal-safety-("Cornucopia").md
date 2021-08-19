@@ -14,26 +14,6 @@ The first of these moves as `git` expects its upstreams to move, while the latte
 
 These steps should be needed but once, as `cheribuild` will keep the source tree up to date.
 
-Until https://github.com/CTSRD-CHERI/cheribuild/issues/214 is resolved, apply a small workaround to `cheribuild` itself; cheribuild does not know about the Cornucopia kernels and trips assertions when we request that it use it.  Fortunately, we can just remove a bit of hand-holding code and proceed.
-
-```
-diff --git a/pycheribuild/projects/run_qemu.py b/pycheribuild/projects/run_qemu.py
-index c67cba1f..a6dcd086 100644
---- a/pycheribuild/projects/run_qemu.py
-+++ b/pycheribuild/projects/run_qemu.py
-@@ -455,9 +455,7 @@ class AbstractLaunchFreeBSD(LaunchQEMUBase):
-             self.source_project = freebsd_class.get_instance(self)
- 
-         if self.kernel_config:
--            if self.kernel_config not in self._valid_kernel_configs():
--                self.fatal("Selected kernel configuration", self.kernel_config, "is not available")
--                self._list_kernel_configs()
-+            pass
-         else:
-             config_filters = {}
-             if self.kernel_abi:
-```
-
 Write a JSON file that will tell cheribuild where to find source, where to find the SDK, and what options to pass when building and running CheriBSD.
 
 ```
@@ -47,8 +27,6 @@ cat > ~/.config/cornucopia-cheribuild.json <<HERE
   "disk-image-mfs-root-riscv64-purecap/path": "~/cheri/output-cornucopia/cheribsd-mfs-root-riscv64-purecap.img",
 
   "cheribsd-riscv64-purecap/build-options": [ "-DWITH_CHERI_CAPREVOKE", "-DWITH_DLMALLOC" ],
-  "cheribsd-riscv64-purecap/kernel-config": "CHERI-CAPREVOKE-QEMU",
-  "run-riscv64-purecap/alternative-kernel": "CHERI-CAPREVOKE-QEMU"
 }
 HERE
 ```
@@ -98,10 +76,10 @@ Create the MFS image:
 ```
 and build a kernel:
 ```
-~/cheri/cheribuild/cornucopia-cheribuild.py cheribsd-riscv64-purecap --skip-buildworld --skip-install --cheribsd-riscv64-purecap/kernel-config=CHERI-CAPREVOKE-STATS-GFE-MFS-ROOT --cheribsd-riscv64-purecap/mfs-root=~/cheri/output-cornucopia/cheribsd-mfs-root-riscv64-purecap.img
+~/cheri/cheribuild/cornucopia-cheribuild.py cheribsd-riscv64-purecap --skip-buildworld --skip-install --cheribsd-riscv64-purecap/kernel-config=CHERI-GFE-MFS-ROOT --cheribsd-riscv64-purecap/mfs-root=~/cheri/output-cornucopia/cheribsd-mfs-root-riscv64-purecap.img
 ```
 
-The resulting `kernel` and `kernel.full` images will be in `~cheri/build-cornucopia/cheribsd-riscv64-purecap-build/**/riscv.riscv64c/sys/CHERI-CAPREVOKE-STATS-GFE-MFS-ROOT/kernel{,full}`.  The use of `**` is meant to convey a multi-directory glob, a la zsh (there is only one match here, but it depends on the expansion of `~`).  Use those instead of the mainline versions when loading the VCU118 and you should be all set.
+The resulting `kernel` and `kernel.full` images will be in `~cheri/build-cornucopia/cheribsd-riscv64-purecap-build/**/riscv.riscv64c/sys/CHERI-GFE-MFS-ROOT/kernel{,full}`.  The use of `**` is meant to convey a multi-directory glob, a la zsh (there is only one match here, but it depends on the expansion of `~`).  Use those instead of the mainline versions when loading the VCU118 and you should be all set.
 
 # Part 3.1: Interacting with Cornucopia, In-Tree Allocator Edition
 
