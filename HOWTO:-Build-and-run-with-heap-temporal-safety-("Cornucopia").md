@@ -41,12 +41,6 @@ Run the following shell command to grab the appropriate branch of CheriBSD:
 git clone --no-tags --depth 1 -b caprevoke https://github.com/CTSRD-CHERI/cheribsd.git ~/cheri/cheribsd-cornucopia
 ```
 
-Switch to the `dev` branch of CHERI `qemu` to pick up support of requisite architectural features (until mainline includes https://github.com/CTSRD-CHERI/qemu/pull/117).  This should not be very disruptive, and the relative complexity of telling `cheribuild` that we have two `qemu`s around outweighs the little risk of disruption (nwf thinks, optimistically).
-```
-(cd ~/cheri/qemu; git checkout dev)
-~/cheri/cheribuild/cheribuild.py qemu
-```
-
 # Part 1: Build CheriBSD
 
 Armed with that, we can ask `cheribuild` to make CheriBSD for us.
