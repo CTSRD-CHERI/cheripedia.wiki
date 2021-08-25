@@ -76,7 +76,7 @@ Create the MFS image:
 ```
 and build a kernel:
 ```
-~/cheri/cheribuild/cornucopia-cheribuild.py cheribsd-riscv64-purecap --skip-buildworld --skip-install --cheribsd-riscv64-purecap/kernel-config=CHERI-GFE-MFS-ROOT --cheribsd-riscv64-purecap/mfs-root=~/cheri/output-cornucopia/cheribsd-mfs-root-riscv64-purecap.img
+~/cheri/cheribuild/cornucopia-cheribuild.py cheribsd-riscv64-purecap --skip-buildworld --skip-install --cheribsd-riscv64-purecap/kernel-config=CHERI-GFE --cheribsd-riscv64-purecap/mfs-root=~/cheri/output-cornucopia/cheribsd-mfs-root-riscv64-purecap.img
 ```
 
 The resulting `kernel` and `kernel.full` images will be in `~/cheri/build-cornucopia/cheribsd-riscv64-purecap-build/$HOME/cheri/cheribsd-cornucopia/riscv.riscv64c/sys/CHERI-GFE-MFS-ROOT/kernel{,full}`.  Use those instead of the mainline versions when loading the VCU118 and you should be all set.
