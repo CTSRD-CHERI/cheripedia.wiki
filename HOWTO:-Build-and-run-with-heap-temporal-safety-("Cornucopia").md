@@ -26,7 +26,7 @@ cat > ~/.config/cornucopia-cheribuild.json <<HERE
   "disk-image-riscv64-purecap/path": "~/cheri/output-cornucopia/cheribsd-riscv64-purecap.img",
   "disk-image-mfs-root-riscv64-purecap/path": "~/cheri/output-cornucopia/cheribsd-mfs-root-riscv64-purecap.img",
 
-  "cheribsd-riscv64-purecap/build-options": [ "-DWITH_CHERI_CAPREVOKE", "-DWITH_DLMALLOC" ],
+  "cheribsd-riscv64-purecap/build-options": [ "-DWITH_CHERI_CAPREVOKE", "-DWITH_DLMALLOC" ]
 }
 HERE
 ```
