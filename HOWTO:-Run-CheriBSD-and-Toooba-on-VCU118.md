@@ -13,10 +13,10 @@ By default your reservation will last 24 hours, but you can extend this to two (
 
 ## Shared Servers
 - `cat`: a beefy server
+- `choisi`: server under jdw57's desk
 
 ## Personal Desktops
 - `cassia`: hmka2's desktop machine
-- `choisi`: jdw57's desktop machine
 
 # Notes on Using Personal Desktops
 
