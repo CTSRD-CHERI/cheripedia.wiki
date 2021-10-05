@@ -61,8 +61,8 @@ Download `design_1.bit` and `design_1.ltx` from `bluespec_cheri` P3 in [the gfe-
 
 Download `bbl-gfe-riscv64-purecap` for vanilla, hybrid or purecap CHERI kernels from [the BBL Jenkins artifacts](https://ctsrd-build.cl.cam.ac.uk/job/BBL/job/cheri_purecap/lastSuccessfulBuild/artifact/).
 
-Look in the folder `artifacts-riscv64`, `artifacts-riscv64-hybrid` or `artifacts-riscv64-purecap` in [the CheriBSD-pipeline Jenkins job](https://ctsrd-build.cl.cam.ac.uk/job/CheriBSD-pipeline/job/dev/lastSuccessfulBuild/artifact/) to download your flavor of `kernel-riscv64*.GFE-NODEBUG.xz`.
-You must decompress this kernel image with the following command `$ unxz kernel-riscv64*.CHERI-GFE-NODEBUG.xz`.
+Look in the folder `artifacts-riscv64`, `artifacts-riscv64-hybrid` or `artifacts-riscv64-purecap` in [the CheriBSD-pipeline Jenkins job](https://ctsrd-build.cl.cam.ac.uk/job/CheriBSD-pipeline/job/dev/lastSuccessfulBuild/artifact/) to download your flavor of `kernel-riscv64*GFE-NODEBUG.xz`.
+You must decompress this kernel image with the following command `$ unxz kernel-riscv64*GFE-NODEBUG.xz`.
 
 If for some reason the build is currently unavailable, you can find an old working build located on `cat` in the following folder:
 `/local/scratch/mv380/vcu118/jenkins75`
@@ -75,7 +75,7 @@ If `openocd` is in your path you can find out where it is located by running `$ 
 ```
 $ cd cheribuild
 $ export PATH=/local/ecad/xilinx/Vivado/2019.1/bin:$PATH
-$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd --num-cores <cores-in-bitfile>
+$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.CHERI-GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd --num-cores <cores-in-bitfile>
 ```
 
 (where `<cores-in-bitfile>` is likely 2 for CHERI-Toooba and 1 for everything else)
