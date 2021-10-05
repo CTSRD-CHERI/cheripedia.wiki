@@ -61,7 +61,7 @@ Download `design_1.bit` and `design_1.ltx` from `bluespec_cheri` P3 in [the gfe-
 
 Download `bbl-gfe-riscv64-purecap` for vanilla, hybrid or purecap CHERI kernels from [the BBL Jenkins artifacts](https://ctsrd-build.cl.cam.ac.uk/job/BBL/job/cheri_purecap/lastSuccessfulBuild/artifact/).
 
-Look in the folder `artifacts-riscv64`, `artifacts-riscv64-hybrid` or `artifacts-riscv64-purecap` in [the CheriBSD-pipeline Jenkins job](https://ctsrd-build.cl.cam.ac.uk/job/CheriBSD-pipeline/job/dev/lastSuccessfulBuild/artifact/) to download your flavor of `kernel-riscv64*.CHERI-GFE-NODEBUG.xz`.
+Look in the folder `artifacts-riscv64`, `artifacts-riscv64-hybrid` or `artifacts-riscv64-purecap` in [the CheriBSD-pipeline Jenkins job](https://ctsrd-build.cl.cam.ac.uk/job/CheriBSD-pipeline/job/dev/lastSuccessfulBuild/artifact/) to download your flavor of `kernel-riscv64*.GFE-NODEBUG.xz`.
 You must decompress this kernel image with the following command `$ unxz kernel-riscv64*.CHERI-GFE-NODEBUG.xz`.
 
 If for some reason the build is currently unavailable, you can find an old working build located on `cat` in the following folder:
