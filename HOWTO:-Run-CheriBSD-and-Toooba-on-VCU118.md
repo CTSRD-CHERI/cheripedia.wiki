@@ -2,6 +2,9 @@ This guide show you how to get started running FreeBSD on CHERI Toooba. Doing th
 
 # Machines with VCU118
 
+There are a number of VCU118 FPGAs available in the Computer Laboratory.
+For those with a raven login you can see a list of people who have it [via the CL Wiki](http://www.wiki.cl.cam.ac.uk/clwiki/CompArch/VCU118/BoardsIssued).
+
 ## Shared Servers
 - `cat`: a beefy server
 
