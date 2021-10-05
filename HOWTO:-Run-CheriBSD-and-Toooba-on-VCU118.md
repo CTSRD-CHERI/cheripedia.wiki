@@ -5,6 +5,12 @@ This guide show you how to get started running FreeBSD on CHERI Toooba. Doing th
 There are a number of VCU118 FPGAs available in the Computer Laboratory.
 For those with a raven login you can see a list of people who have it [via the CL Wiki](http://www.wiki.cl.cam.ac.uk/clwiki/CompArch/VCU118/BoardsIssued).
 
+In case you have access to it, please lock your VCU118 before using it.
+You can do this on the CTSRD/ECATS CHERI project slack in the `#vcu118-machines` channel.
+For the reservations we use [yoinkbot](https://yoink.xyz/).
+You can lock a resource using `/lock server_name` and release it again using `/release server_name`.
+By default your reservation will last 24 hours, but you can extend this to two (or more) days by using `/lock server_name "msg" 2d`, or shortening it to 1 (or more) hours using the `/lock server_name "msg" 1h` command.
+
 ## Shared Servers
 - `cat`: a beefy server
 
