@@ -51,6 +51,8 @@ Check that you are part of the `dialout` group by using the following command:
 
 `$ groups`
 
+Please request access from `atm26` in case `dialout` is not listed.
+
 ## Download Requirements
 
 Go to where you want your workspace to be. Download `cheri-build`:
