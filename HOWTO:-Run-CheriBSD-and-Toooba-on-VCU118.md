@@ -75,16 +75,19 @@ If `openocd` is in your path you can find out where it is located by running `$ 
 ```
 $ cd cheribuild
 $ export PATH=/local/ecad/xilinx/Vivado/2019.1/bin:$PATH
-$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.CHERI-GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd --num-cores <cores-in-bitfile>
+$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd --num-cores <cores-in-bitfile>
 ```
 
 (where `<cores-in-bitfile>` is likely 2 for CHERI-Toooba and 1 for everything else)
 
-You should be using Vivado 2019.1 for this. Using an older version of Vivado is likely to produce errors.
+You should be using Vivado 2019.1 for this.
+Using an older version of Vivado is likely to produce errors.
+You can check the version of Vivado by using the following command: `$ vivado -help`
 
-On `choisi` vivado can be found in this path instead: `/local/scratch/jdw57/Xilinx/Vivado/2019.1/bin`
+On `choisi` Vivado can be found in this path instead: `/local/scratch/jdw57/Xilinx/Vivado/2019.1/bin`
 
-Once you get the picocom prompt, you can start running regular Unix commands. Congratulations, you're running FreeBSD on the VCU118!
+Once you get the picocom prompt, you can start running regular Unix commands.
+Congratulations, you're running FreeBSD on the VCU118!
 
 ## Running without Reprogramming
 In order to run a new kernel but without reprogramming the FPGA, use the following command:
