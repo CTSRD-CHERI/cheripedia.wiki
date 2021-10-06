@@ -35,8 +35,7 @@ For people that have access to the Computer Laboratory network of the University
 - Have access to the `ctsrd-build` Jenkins
 - Install `openocd`
 - Install `python3` and the `pyserial` package
-- A build of [the `riscv-gnu-toolchain`](https://github.com/riscv/riscv-gnu-toolchain.git)
-- Be part of the `dialout` user group on cat
+- Be part of the `dialout` user group on `cat`
 
 ## SSH in
 Get a Computer Laboratory kerberos token from within the University of Cambridge network (for example using the [VPN](https://help.uis.cam.ac.uk/service/network-services/remote-access/uis-vpn)). Make sure to replace `<crsid>` with your crsid:
@@ -83,7 +82,7 @@ If `openocd` is in your path you can find out where it is located by running `$ 
 ```
 $ cd cheribuild
 $ export PATH=/local/ecad/xilinx/Vivado/2019.1/bin:$PATH
-$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.CHERI-GFE-NODEBUG --gdb <path-to-toolchain>/bin/riscv64-unknown-elf-gdb --openocd /usr/bin/openocd --num-cores <cores-in-bitfile>
+$ ./vcu118-run.py --bitfile ../vcu118/jenkins/design_1.bit --ltxfile ../vcu118/jenkins/design_1.ltx --bios ../vcu118/jenkins/bbl-gfe-riscv64-purecap --kernel ../vcu118/jenkins/kernel-riscv64-purecap.CHERI-GFE-NODEBUG --gdb /homes/jrtc4/out/criscv-gdb --openocd /usr/bin/openocd --num-cores <cores-in-bitfile>
 ```
 
 (where `<cores-in-bitfile>` is likely 2 for CHERI-Toooba and 1 for everything else)
