@@ -5,25 +5,26 @@ This guide show you how to get started running FreeBSD on CHERI Toooba. Doing th
 There are a number of VCU118 FPGAs available in the Computer Laboratory.
 For those with a raven login you can see a list of people who have it [via the CL Wiki](http://www.wiki.cl.cam.ac.uk/clwiki/CompArch/VCU118/BoardsIssued).
 
-In case you have access to it, please lock your VCU118 before using it.
-You can do this on the CTSRD/ECATS CHERI project slack in the `#vcu118-machines` channel.
-For the reservations we use [yoinkbot](https://yoink.xyz/).
-You can lock a resource using `/lock server_name` and release it again using `/release server_name`.
-By default your reservation will last 24 hours, but you can extend this to two (or more) days by using `/lock server_name "msg" 2d`, or shortening it to 1 (or more) hours using the `/lock server_name "msg" 1h` command.
-
 ## Shared Servers
 - `cat`: a beefy server
 - `choisi`: server under jdw57's desk
+- `tiger`: server that is used for Jenkins (not available for locking)
 
 ## Personal Desktops
 - `cassia`: hmka2's desktop machine
 
-# Notes on Using Personal Desktops
+## Avoiding Contention
+
+In case you have access to it, please lock your VCU118 before using the CTSRD/ECATS CHERI project slack in the `#vcu118-machines` channel.
+For the reservations we use [yoinkbot](https://yoink.xyz/).
+You can lock a resource using `/lock server_name` and release it again using `/release server_name`.
+By default your reservation will last 24 hours, but you can extend this to two (or more) days by using `/lock server_name "msg" 2d`, or shortening it to 1 (or more) hours using the `/lock server_name "msg" 1h` command.
+Even after locking you can check the current active session on a machine using the `who` command.
+
+## Notes on Using Personal Desktops
 
 * Please do not use/create scratch spaces on other people's personal desktops as this eats up their disk space.
 * Also, build things on other servers or your machines then _scp_ them into your home directory (i.e., do not build things on people's personal desktops).
-* To avoid contention, you may want to claim using a VCU118 machine on Slack and notify others when you are done with it.
-You can also check the currently active sessions on a machine using the `who` command.
 
 # Guide on Using Cat
 For people that have access to the Computer Laboratory network of the University of Cambridge you can use the server `cat` which has a VCU118 attached to it.
