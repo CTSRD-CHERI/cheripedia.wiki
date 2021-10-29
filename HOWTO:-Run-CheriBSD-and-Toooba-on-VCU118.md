@@ -133,4 +133,5 @@ Then on the host:
 `scp -r -i key.txt <host_source_dir> root@10.88.88.2:/tmp`
 
 ## Hints with errors
-If the content on this wiki page becomes stale you might be able to check the `Execute Shell` part of [the cheribsd-gfe-run-fpga Jenkins job](https://ctsrd-build.cl.cam.ac.uk/job/cheribsd-gfe-run-fpga/configure).
+In case the instructions in the Wiki do not work for you, it might be helpful to check the `Execute Shell` part of [the cheribsd-gfe-run-fpga Jenkins job configuration](https://ctsrd-build.cl.cam.ac.uk/job/cheribsd-gfe-run-fpga/configure).
+This requires login credentials to the CTSRD build Jenkins environment.
