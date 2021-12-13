@@ -16,9 +16,8 @@ For those with a raven login you can see a list of people who have it [via the C
 ## Avoiding Contention
 
 In case you have access to it, please lock your VCU118 before using the CTSRD/ECATS CHERI project slack in the `#vcu118-machines` channel.
-For the reservations we use [yoinkbot](https://yoink.xyz/).
-You can lock a resource using `/lock server_name` and release it again using `/release server_name`.
-By default your reservation will last 24 hours, but you can extend this to two (or more) days by using `/lock server_name "msg" 2d`, or shortening it to 1 (or more) hours using the `/lock server_name "msg" 1h` command.
+You can lock a resource using `lock(server_name)` and release it again using `release(server_name)`.
+If you're prone to forgetting to release (like me), you can set an end time `lock(server_name, end_time)`.
 Even after locking you can check the current active session on a machine using the `who` command.
 
 ## Notes on Using Personal Desktops
