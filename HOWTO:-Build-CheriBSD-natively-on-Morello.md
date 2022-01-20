@@ -1,6 +1,6 @@
 # Requirements
 
-For this you will need a CheriBSD image with Morello LLVM; the latter can be built with the morello-llvm-morello-hybrid-for-purecap-rootfs cheribuild target.
+For this you will need a CheriBSD image with Morello LLVM; the latter can be built with the morello-llvm-morello-hybrid-for-purecap-rootfs cheribuild target. This will be installed to /opt/morello-hybrid/morello-llvm-project in the rootfs, so if you already have an image then you can just copy that directory over instead of creating a fresh image.
 
 # Config
 
