@@ -28,6 +28,8 @@ Re-compressed pesbt = d17d00000659b944
 
 `gdb` will suppress its internal pretty printing and produce the full 128-bit hex value of a capability when told to print in hex (e.g., with `p/x`).
 
+A similar, nice, graphical tool for Morello is available at https://www.morello-project.org/capinfo/ ; its source repository includes a command-line tool as well.
+
 # Raw Instruction Disassembly
 
 Sometimes it's convenient to be able to turn a series of bytes into an instruction mnemonic.  This is especially true if new instructions have been introduced and not yet been propagated throughout the ecosystem.  So long as `llvm` understands the encoding, the following shell one-liners from Jess should do the right thing, where `0xAABBCCDDD` are the instruction bytes in question.
