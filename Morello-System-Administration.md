@@ -9,6 +9,7 @@ The default WSL kernels do not include `usb-storage` but do include `usb-serial`
 Having delegated the USB UART devices, it becomes possible to use `udev` to assign names, but there will be no hierarchy among the USB devices (they will all be children of the root controller).
 As such perhaps the best that can be done is to match on the serial numbers of USB devices.
 Something like the following should suffice; names come from section 2.4 of the Morello TRM.
+NB: Replace 40992009 with the serial number of your board.
 
 ```
 KERNEL=="ttyUSB*", SUBSYSTEMS=="usb", ATTRS{serial}=="00FT40992009A", GOTO="uart1"
