@@ -21,27 +21,7 @@ OBJCOPY?=	/opt/morello-hybrid/morello-llvm-project/bin/llvm-objcopy
 RANLIB?=	/opt/morello-hybrid/morello-llvm-project/bin/llvm-ranlib
 ```
 
-Then create `/etc/src.conf` with the following contents to disable a few known-broken components and enable a few miscellaneous CHERI-specific programs, including cheribsdtest:
-
-```
-WITH_CHERI=
-
-WITHOUT_OFED=
-WITHOUT_ZFS=
-
-WITHOUT_CLANG=
-WITHOUT_LLD=
-WITHOUT_LLDB=
-
-WITHOUT_CLANG_BOOTSTRAP=
-WITHOUT_LLD_BOOTSTRAP=
-
-WITHOUT_MODULES=	armv8crypto linprocfs linux64 linux_common efirt ena mlx4 mlx4en mlx5 mlx5en
-```
-
-Depending on the version of CheriBSD being built you may also need to add `cloudabi32 cloudabi64` to `WITHOUT_MODULES`.
-
-By default builds will be clean builds, which can be made incremental with `-DWITHOUT_CLEAN`, but you can change that default by adding:
+You can customise your build by creating `/etc/src.conf`. By default builds will be clean builds, which can be made incremental with `-DWITHOUT_CLEAN`, but you can change that default by adding:
 
 ```
 .if !defined(WITH_CLEAN)
