@@ -38,5 +38,3 @@ If you wish to change the set of kernels built (which defaults to `GENERIC-MOREL
 You will first need to download a copy of CheriBSD's source code. The traditional location for this is /usr/src, but any location can be used.
 
 From this point on the steps are as documented in the FreeBSD Handbook; see https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld.
-
-Note that cheribuild configures various defaults, and edits some config files, in ways that will not happen when doing a normal buildworld. This means that after `etcupdate` is initialised there will likely be various unwanted diffs. It is recommended that you review the output of `etcupdate diff` after the first update and revert any unwanted diffs.
