@@ -1,6 +1,6 @@
 # Requirements
 
-For this you will need a CheriBSD image with llvm-base installed via pkg64, and a copy of the source code, traditionally kept in `/usr/src`. You can clone CheriBSD's Git repository using the git package installed via pkg64 or pkg64c as desired. If you wish to use a custom toolchain instead of the packaged version see [Custom Toolchain](#custom-toolchain) below.
+For this you will need a CheriBSD image with llvm-base installed via pkg64, and a copy of the source code, traditionally kept in `/usr/src`. You can clone [CheriBSD's Git repository](https://github.com/CTSRD-CHERI/cheribsd) using the git package installed via pkg64 or pkg64c as desired. If you wish to use a custom toolchain instead of the packaged version see [Custom Toolchain](#custom-toolchain) below.
 
 # Config
 
