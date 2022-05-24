@@ -1,25 +1,8 @@
 # Requirements
 
-For this you will need a CheriBSD image with Morello LLVM; the latter can be built with the morello-llvm-morello-hybrid-for-purecap-rootfs cheribuild target. This will be installed to /opt/morello-hybrid/morello-llvm-project in the rootfs, so if you already have an image then you can just copy that directory over instead of creating a fresh image.
+For this you will need a CheriBSD image with llvm-base installed via pkg64, and a copy of the source code, traditionally kept in `/usr/src`. You can clone CheriBSD's Git repository using the git package installed via pkg64 or pkg64c as desired. If you wish to use a custom toolchain instead of the packaged version see [Custom Toolchain](#custom-toolchain) below.
 
 # Config
-
-First create `/etc/src-env.conf` with the following contents to point CheriBSD's build system at your Morello LLVM toolchain:
-
-```
-CC?=	/opt/morello-hybrid/morello-llvm-project/bin/clang
-CXX?=	/opt/morello-hybrid/morello-llvm-project/bin/clang++
-CPP?=	/opt/morello-hybrid/morello-llvm-project/bin/clang-cpp
-LD?=	/opt/morello-hybrid/morello-llvm-project/bin/ld.lld
-
-AR?=		/opt/morello-hybrid/morello-llvm-project/bin/llvm-ar
-NM?=		/opt/morello-hybrid/morello-llvm-project/bin/llvm-nm
-SIZE?=		/opt/morello-hybrid/morello-llvm-project/bin/llvm-size
-STRIPBIN?=	/opt/morello-hybrid/morello-llvm-project/bin/llvm-strip
-STRINGS?=	/opt/morello-hybrid/morello-llvm-project/bin/llvm-strings
-OBJCOPY?=	/opt/morello-hybrid/morello-llvm-project/bin/llvm-objcopy
-RANLIB?=	/opt/morello-hybrid/morello-llvm-project/bin/llvm-ranlib
-```
 
 You can customise your build by creating `/etc/src.conf`. By default builds will be clean builds, which can be made incremental with `-DWITHOUT_CLEAN`, but you can change that default by adding:
 
@@ -35,6 +18,23 @@ If you wish to change the set of kernels built (which defaults to `GENERIC-MOREL
 
 # Building
 
-You will first need to download a copy of CheriBSD's source code. The traditional location for this is /usr/src, but any location can be used.
-
 From this point on the steps are as documented in the FreeBSD Handbook; see https://docs.freebsd.org/en/books/handbook/cutting-edge/#makeworld.
+
+# Custom Toolchain
+
+By default CheriBSD will be built with the system toolchain installed above. To use a different toolchain, create `/etc/src-env.conf` with the following contents to point CheriBSD's build system at your Morello LLVM toolchain, with `/opt/morello-hybrid/morello-llvm-project` (corresponding to the morello-llvm-morello-hybrid-for-purecap-rootfs cheribuild target) altered to match your toolchain's location if different:
+
+```
+CC?=	/opt/morello-hybrid/morello-llvm-project/bin/clang
+CXX?=	/opt/morello-hybrid/morello-llvm-project/bin/clang++
+CPP?=	/opt/morello-hybrid/morello-llvm-project/bin/clang-cpp
+LD?=	/opt/morello-hybrid/morello-llvm-project/bin/ld.lld
+
+AR?=		/opt/morello-hybrid/morello-llvm-project/bin/llvm-ar
+NM?=		/opt/morello-hybrid/morello-llvm-project/bin/llvm-nm
+SIZE?=		/opt/morello-hybrid/morello-llvm-project/bin/llvm-size
+STRIPBIN?=	/opt/morello-hybrid/morello-llvm-project/bin/llvm-strip
+STRINGS?=	/opt/morello-hybrid/morello-llvm-project/bin/llvm-strings
+OBJCOPY?=	/opt/morello-hybrid/morello-llvm-project/bin/llvm-objcopy
+RANLIB?=	/opt/morello-hybrid/morello-llvm-project/bin/llvm-ranlib
+```
