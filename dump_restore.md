@@ -53,7 +53,7 @@ sudo gpart show ada1
 
 ```
 =>        40  7814037088  ada1  GPT  (3.6T)
-          40     2097152     1  freebsd-boot  (1.0G)
+          40     2097152     1  efi  (1.0G)
      2097192  3904897024     2  freebsd-ufs  (1.8T)
   3906994216  3907042912     3  freebsd-ufs  (1.8T)
 ```
