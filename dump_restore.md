@@ -37,7 +37,8 @@ You will see something like this
   DUMP: DUMP IS DONE
 ```
 
-3. Make new disk layout. Lets say we want to have two 2T partitions on a 4T disk.
+3. Now alter your disk layout. Mine had no layout, so I create new one here. In your case you may just delete your rootfs partition and create new ones.
+Lets say we want to have two 2T partitions on a 4T disk.
 
 ```
 sudo gpart create -s GPT ada1
@@ -58,7 +59,7 @@ sudo gpart show ada1
   3906994216  3907042912     3  freebsd-ufs  (1.8T)
 ```
 
-5. Prepare EFI boot partition
+5. Prepare EFI boot partition if needed
 
 ```
 sudo newfs_msdosfs /dev/ada1p1
