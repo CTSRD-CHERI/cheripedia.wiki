@@ -22,7 +22,9 @@ Preparations:
 1. Configure BBB's ethernet as needed (typically by appending 'ifconfig_cpsw0="DHCP"' to /etc/rc.conf); for machines in the Lab it looks like this:
 
 `  hostname="morello-bbb"`
+
 `  ifconfig_cpsw0="inet 128.232.18.37 netmask 255.255.255.0"`
+
 `  defaultrouter="128.232.18.1"`
 
  You'll probably also need resolv.conf:
