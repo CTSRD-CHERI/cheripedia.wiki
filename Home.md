@@ -3,6 +3,7 @@ Welcome to the cheripedia wiki, a less formal venue for CHERI documentation than
 # Introductory Material
 
 * [Getting Started](Getting-Started)
+* [Remote Management of Morello Boards](MorelloBMC)
 
 # FAQs
 
