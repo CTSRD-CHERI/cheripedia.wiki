@@ -12,7 +12,7 @@ Required parts:
 
 Preparations:
 
-1. Fetch stock ARM FreeBSD
+1. Fetch [stock ARM FreeBSD](https://download.freebsd.org/releases/arm/armv7/ISO-IMAGES/13.1/FreeBSD-13.1-RELEASE-arm-armv7-GENERICSD.img.xz)
 1. Write the image directly to the SD card using software of choice, eg dd(1).
 1. Connect BBB to the power supply and nothing else, and plug it into the wall.  You should see a faint blue LED inside the case.  If you don't, you probably need another power supply - and likely a new BBB.
 1. Plug the SD card into BBB, connect BBB's ethernet to network, and connect a laptop to BBB's MicroUSB port.
