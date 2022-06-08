@@ -1,12 +1,20 @@
 # Requirements
 
-For this you will need a CheriBSD image with Morello LLVM installed as the system toolchain via `pkg64 install llvm-base`. You will also need a copy of the [CheriBSD source code](https://github.com/CTSRD-CHERI/cheribsd), traditionally kept in `/usr/src`, which you can clone using the git package installed with pkg64 or pkg64c as desired.
+For this you will need a CheriBSD image with Morello LLVM installed as the system toolchain via `pkg64 install llvm-morello`. You will also need a copy of the [CheriBSD source code](https://github.com/CTSRD-CHERI/cheribsd), traditionally kept in `/usr/src`, which you can clone using the git package installed with pkg64 or pkg64c as desired.
 
 If you wish to use a custom toolchain instead of the packaged version see [Custom Toolchain](#custom-toolchain) below.
 
 # Config
 
-You can customise your build by creating `/etc/src.conf`. By default builds will be clean builds, which can be made incremental with `-DWITHOUT_CLEAN`, but you can change that default by adding:
+You can customise your build by creating `/etc/src.conf`.
+
+You will want to specify the toolchain to use by adding a line like (for the llvm-morello package):
+
+```
+CROSS_TOOLCHAIN?=/usr/local64/share/toolchains/llvm-morello.mk
+```
+
+By default builds will be clean builds, which can be made incremental with `-DWITHOUT_CLEAN`, but you can change that default by adding:
 
 ```
 .if !defined(WITH_CLEAN)
