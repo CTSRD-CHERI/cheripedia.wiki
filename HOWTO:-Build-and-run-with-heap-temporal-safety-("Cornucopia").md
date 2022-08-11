@@ -4,11 +4,7 @@ This document details a way to build and run our experimental heap temporal safe
 The approach taken here reuses the mainline compiler and qemu but builds a completely parallel CheriBSD tree, so that, should something break in the heap temporal safety branch, it isn't catastrophic to any other work one might be doing.
 This guide assumes that you've checked out `cheribuild` to `~/cheri/cheribuild` and have let it generate `~/cheri/out/sdk` containing llvm/clang and such.  If that isn't true, please adjust the below to taste.
 
-Cornucopia's source tree comes in two flavours:
-* A chronological history (that we'll use here): https://github.com/CTSRD-CHERI/cheribsd/tree/caprevoke
-* A fully-rebased view for human review: https://github.com/nwf/cheribsd/tree/cornucopia-rebase
-
-The first of these moves as `git` expects its upstreams to move, while the latter is intended as reference and not a terribly useful remote tracking branch.  These are kept relatively synchronized, with work usually being done on the former and then pulled back to the latter.
+Cornucopia's source tree is available at https://github.com/CTSRD-CHERI/cheribsd/tree/caprevoke, though the commit history a mess as we have attempted to rebase and incorporate various changes over the years.  I can but apologize and promise that I will spend time cleaning it up as pieces move into mainline.
 
 # Part 0: Setup
 
@@ -21,12 +17,12 @@ cat > ~/.config/cornucopia-cheribuild.json <<HERE
 {
   "sysroot-install-root": "~/cheri/output-cornucopia",
   "cheribsd/source-directory" : "~/cheri/cheribsd-cornucopia",
-  "cheribsd-riscv64-purecap/build-directory" : "~/cheri/build-cornucopia/cheribsd-riscv64-purecap-build",
-  "cheribsd-riscv64-purecap/install-directory" : "~/cheri/output-cornucopia/rootfs-riscv64-purecap",
-  "disk-image-riscv64-purecap/path": "~/cheri/output-cornucopia/cheribsd-riscv64-purecap.img",
-  "disk-image-mfs-root-riscv64-purecap/path": "~/cheri/output-cornucopia/cheribsd-mfs-root-riscv64-purecap.img",
+  "build-root": "~/cheri/build-cornucopia",
+  "output-root": "~/cheri/output-cornucopia",
+  "tools-root": "~/cheri/output"
 
-  "cheribsd-riscv64-purecap/build-options": [ "-DWITH_CHERI_CAPREVOKE", "-DWITH_DLMALLOC" ]
+  "cheribsd/caprevoke-kernel": true,
+  "cheribsd/build-options": [ "-DWITH_CHERI_CAPREVOKE", "-DWITH_DLMALLOC" ]
 }
 HERE
 ```
@@ -43,9 +39,10 @@ git clone --no-tags --depth 1 -b caprevoke https://github.com/CTSRD-CHERI/cherib
 
 # Part 1: Build CheriBSD
 
-Armed with that, we can ask `cheribuild` to make CheriBSD for us.
+Armed with that, we can ask `cheribuild` to make CheriBSD for us.  Use one (or both) of
 ```
 ~/cheri/cheribuild/cornucopia-cheribuild.py cheribsd-riscv64-purecap
+~/cheri/cheribuild/cornucopia-cheribuild.py cheribsd-morello-purecap
 ```
 
 If an alternate kernel configuration is desired, e.g. to disable revocation statistics collection, override `cheribsd-riscv64-purecap/kernel-config` on the command line (or change the `cheribuild.json` file, above, to make it the new default).
