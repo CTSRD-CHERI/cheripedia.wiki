@@ -43,3 +43,7 @@ Dynamically-linked applications can be started with library-based compartmentali
 becomes
 
 * `ld-elf.so.1 $(which tmux) attach`.
+
+# Limitations
+
+1. Proper error handling for malformed `longjmp` calls have not been implemented yet.
