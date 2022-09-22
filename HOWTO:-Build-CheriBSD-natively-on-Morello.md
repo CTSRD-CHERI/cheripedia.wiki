@@ -1,6 +1,6 @@
 # Requirements
 
-For this you will need a CheriBSD image with Morello LLVM installed as the system toolchain via `pkg64 install llvm-morello`. You will also need a copy of the [CheriBSD source code](https://github.com/CTSRD-CHERI/cheribsd), traditionally kept in `/usr/src`, which you can clone using the git package installed with pkg64 or pkg64c as desired.
+For this you will need a CheriBSD image with Morello LLVM installed as the system toolchain via `pkg64 install llvm-base` (Ideally only `llvm-morello` would be required, but FreeBSD's build process currently requires that there is a `cc` binary in the path). You will also need a copy of the [CheriBSD source code](https://github.com/CTSRD-CHERI/cheribsd), traditionally kept in `/usr/src`, which you can clone using the git package installed with pkg64 or pkg64c as desired.
 
 If you wish to use a custom toolchain instead of the packaged version see [Custom Toolchain](#custom-toolchain) below.
 
