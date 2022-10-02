@@ -10,7 +10,7 @@ Three binaries shipped in the default CheriBSD installation need to be substitut
 The modified binaries can be built as follows
 * Switching to the branch containing the modifications
   ```
-  git checkout tramp
+  git checkout compart
   ```
 * Enter a `cheribuild` build envirionment
   ```
