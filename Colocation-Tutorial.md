@@ -1,6 +1,3 @@
-Colocation tutorial
-===================
-
 PROTIP: Take a look at "man 7 capv" on the nearest Morello box.  Many/most things
 described here have man pages, so one can do eg `man colookup`.
 
