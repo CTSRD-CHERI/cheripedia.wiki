@@ -3,7 +3,7 @@ described here have man pages, so one can do eg `man colookup`.
 
 The whole topic below is conceptually split into three "layers", each building upon
 the previous one.  This is to make it easy to substitute the higher layers with something
-else.  One example is `comsg`, which uses the same `coexecve`/`cocall` mechanisms,
+else.  One example is [`comsg`](https://github.com/CTSRD-CHERI/comsg), which uses the same `coexecve`/`cocall` mechanisms,
 but then makes design decisions very different from what's happening in the `cocalls` branch.
 
 Also note that this tutorial is about _using_ colocation, not about how it's implemented
