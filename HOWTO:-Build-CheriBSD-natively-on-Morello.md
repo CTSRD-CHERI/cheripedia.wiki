@@ -32,7 +32,9 @@ From this point on the steps are as documented in the FreeBSD Handbook; see http
 
 # Custom Toolchain
 
-By default CheriBSD will be built with the system toolchain installed above. To use a different toolchain, create `/etc/src-env.conf` with the following contents to point CheriBSD's build system at your Morello LLVM toolchain, with `/opt/morello-hybrid/morello-llvm-project` (corresponding to the morello-llvm-morello-hybrid-for-purecap-rootfs cheribuild target) altered to match your toolchain's location if different:
+For most users, setting `CROSS_TOOLCHAIN` as above or passing `CROSS_TOOLCHAIN=llvm-morello` as a make argument will be sufficient.  Some users may wish to use a custom toolchain:
+
+To use a different toolchain, create `/etc/src-env.conf` with the following contents to point CheriBSD's build system at your Morello LLVM toolchain, with `/opt/morello-hybrid/morello-llvm-project` (corresponding to the morello-llvm-morello-hybrid-for-purecap-rootfs cheribuild target) altered to match your toolchain's location if different:
 
 ```
 CC?=	/opt/morello-hybrid/morello-llvm-project/bin/clang
