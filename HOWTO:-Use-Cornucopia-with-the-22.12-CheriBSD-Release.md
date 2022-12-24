@@ -23,7 +23,7 @@ The instructions below are written to describe the _intended_ eventual state of 
 
     and unpack these into your machine's root filesystem (as root); for example:
 
-        tar -C / /path/to/kernel.GENERIC-MORELLO-CAPREVOKE-NODEBUG.txz
+        tar -C / --strip-components 1 -xf /path/to/kernel.GENERIC-MORELLO-CAPREVOKE.txz
 
   - For CHERI-RISC-V in QEMU, fetch either (or both)
     - the [benchmark](https://download.cheribsd.org/snapshots/caprevoke/riscv/riscv64/latest/ftp/kernel.CHERI-CAPREVOKE-QEMU-NODEBUG.txz) build
@@ -31,7 +31,7 @@ The instructions below are written to describe the _intended_ eventual state of 
 
     and unpack these into your rootfs; for example:
 
-        tar -C ~/cheri/output/rootfs-riscv64-purecap /path/to/kernel.CHERI-CAPREVOKE-QEMU.txz
+        tar -C ~/cheri/output/rootfs-riscv64-purecap --strip-components 1 -xf /path/to/kernel.CHERI-CAPREVOKE-QEMU.txz
 
 - A revocation-aware malloc heap implementation.  For the moment, this is achieved by combining the "malloc revocation shim" (`mrs`) and a mrs-adapted malloc.
 
