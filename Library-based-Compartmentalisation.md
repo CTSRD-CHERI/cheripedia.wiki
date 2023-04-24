@@ -1,4 +1,4 @@
-The library-based compartmentalisation (`c18n`) prototype is included in CheriBSD since release 22.12. The manual can be accessed with `man compartmentalization` or `man c18n`. This page only includes some additional information not mentioned in the manual.
+The library-based compartmentalisation (`c18n`) prototype is included in CheriBSD since release 22.12. On a Morello box, the manual can be accessed with `man compartmentalization` or `man c18n`. It is also available [online](https://man.cheribsd.org/cgi-bin/man.cgi/c18n). This page only includes some additional information not mentioned in the manual.
 
 # Limitations
 
