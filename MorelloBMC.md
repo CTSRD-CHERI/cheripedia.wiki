@@ -36,14 +36,19 @@ nameserver 128.232.1.2
 nameserver 128.232.1.3
 ```
 
- 8. Set the time via NTP:
+ 9. Reboot the BBB, to set up networking
+ 9. Set the time via NTP:
 ```
 ntpdate pool.ntp.org
 ```
- 9. Append "hw.usb.template=8" to /boot/loader.conf
+10. Append "hw.usb.template=8" to /boot/loader.conf
 10. Create an empty directory /var/cfumass/
 11. Append "cfumass_enable=YES" to /etc/rc.conf
-12. Copy CheriBSD installation image to /var/tmp/cfumass.img; this is the image that will be "served" to Morello board as virtual USB thumb drive.
+12. Copy CheriBSD installation image to /var/tmp/cfumass.img; this is the image that will be "served" to Morello board as virtual USB thumb drive.  For example:
+```
+fetch https://download.cheribsd.org/releases/arm64/aarch64c/22.12/cheribsd-memstick-arm64-aarch64c-22.12.img.xz
+unxz -dc cheribsd-memstick-arm64-aarch64c-22.12.img.xz > /var/tmp/cfumass.img
+```
 13. Remove the "freebsd" account, or change its password.
 14. Connect Morello USB B (labeled XXX) to BBB's USB A.
 15. Connect BBB's MiniUSB to one of Morello USB A ports.
