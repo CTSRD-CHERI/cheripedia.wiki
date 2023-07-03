@@ -63,3 +63,48 @@ To connect from the BBB's root shell to Morello UEFI / CheriBSD console, use:
     cu -s 115200 -l /dev/cuaU2
 
 Use the UEFI console in the usual manner to boot CheriBSD installer.
+
+## Upgrading the firmware
+
+It is advisable to upgrade the Morello firmware on first boot.
+
+1. On the BBB, download the firmware prebuilds:
+```
+pkg install git
+git clone https://git.morello-project.org/morello/board-firmware.git
+```
+2. In the MCC console, turn on the USB:
+```
+Cmd> USB_ON
+Enabling debug USB...
+```
+3. You should ensure the USB storage device from the MCC shows in the FreeBSD dmesg:
+```
+dmesg
+```
+```
+ugen1.5: <ARM Ltd M1SDP> at usbus1
+umass0 on uhub2
+umass0: <USBMSC> on usbus1
+da0 at umass-sim0 bus 0 scbus1 target 0 lun 0
+da0: <ARM M1SDP > Removable Direct Access SCSI device
+da0: Serial Number 500541683146
+da0: 1.000MB/s transfers
+da0: 1915MB (3921920 512 byte sectors)
+da0: quirks=0x2<NO_6_BYTE>
+```
+4. Mount the USB storage device on the BBB:
+```
+mount_msdosfs /dev/da0s1 /mnt
+ls /mnt
+```
+You should see the firmware tree from the USB device:
+```
+root@morello-bbb:~ # ls /mnt
+LICENSES                        SOFTWARE                        ee0364b.txt
+LOG.TXT                         System Volume Information
+MB                              config.txt
+```
+5. Backup the old firmware and copy over the new:
+```
+```
