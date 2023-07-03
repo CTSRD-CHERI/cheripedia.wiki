@@ -36,6 +36,10 @@ nameserver 128.232.1.2
 nameserver 128.232.1.3
 ```
 
+ 8. Set the time via NTP:
+```
+ntpdate pool.ntp.org
+```
  9. Append "hw.usb.template=8" to /boot/loader.conf
 10. Create an empty directory /var/cfumass/
 11. Append "cfumass_enable=YES" to /etc/rc.conf
