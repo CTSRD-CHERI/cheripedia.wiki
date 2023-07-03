@@ -47,7 +47,7 @@ nameserver 128.232.1.3
 
 To connect from the BBB's root shell to Morello MCC (this is used for power cycling the board), use:
 
-    cu -s 115200 -l /dev/cuaU0
+    cu -s 115200 -l /dev/cuaU1
 
 To connect from the BBB's root shell to Morello UEFI / CheriBSD console, use:
 
