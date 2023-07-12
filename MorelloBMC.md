@@ -66,6 +66,8 @@ Use the UEFI console in the usual manner to boot CheriBSD installer.
 
 ## Upgrading the firmware
 
+**This section is currently unreliable and not recommended**
+
 It is advisable to upgrade the Morello firmware on first boot.
 
 1. On the BBB, download the firmware prebuilds:
