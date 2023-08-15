@@ -97,7 +97,7 @@ da0: quirks=0x2<NO_6_BYTE>
 ```
 4. Mount the USB storage device on the BBB:
 ```
-mount_msdosfs /dev/da0s1 /mnt
+mount -t msdosfs /dev/da0s1 /mnt
 ls /mnt
 ```
 You should see the firmware tree from the USB device:
