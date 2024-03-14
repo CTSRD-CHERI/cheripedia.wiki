@@ -46,7 +46,7 @@ If you want to analyse Morello binaries on a platform other than CheriBSD, you m
 
 Follow the same instructions on [the official NSA Ghidra repository README](https://github.com/NationalSecurityAgency/ghidra?tab=readme-ov-file#build). You may need to `sudo pkg64 install gradle openjdk17` first.
 
-## Usage
+## GUI analysis
 
 If you installed `ghidra-cheri` via `pkg64 install`, you can open the Ghidra start menu GUI by running `ghidra-cheri` on your terminal. 
 
