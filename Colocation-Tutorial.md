@@ -1,4 +1,4 @@
-PROTIP: Take a look at "man 7 capv" a Morello box with an installation from the `cocalls` branch of CheriBSD.  Many/most things
+PROTIP: Take a look at "man colocation" a Morello box with an installation from the `cocalls` branch of CheriBSD.  Many/most things
 described here have man pages, so one can do eg `man colookup`.
 
 The whole topic below is conceptually split into three "layers", each building upon
@@ -16,7 +16,6 @@ Setup
 You'll need CheriBSD built the usual way, preferably using [`cheribuild`](https://github.com/CTSRD-CHERI/cheribuild); the only difference is that the CheriBSD
 branch should be `cocalls` instead of `main` or `dev`; do `cd ~/cheri/cheribsd && git switch cocalls` and then rebuild
 (`./cheribuild.py cheribsd-riscv64-purecap disk-image-riscv64-purecap run-riscv64-purecap  --skip-update  --no-clean`).
-You probably want to use riscv64-purecap, as the Morello version of the switcher is not working yet.
 
 
 coexecve
