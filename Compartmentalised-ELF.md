@@ -1,8 +1,8 @@
 Below is the description of the layout of ELF files produced by `objcopy -T`, as implemented in the c18n-objcopy branch.
 
-The fundamental reason behind the format is that code typically uses PC-relative addressing (we could use the Descriptor ABI instead, uses something similar to MIPS’ base pointer instead - but we don’t want to, for reasons that are outside of scope.)  This means, every compartment needs to be mapped as a singular, contiguous piece of address space, with code and its data packed together and separate from other compartments.  The best way to achieve this is probably to modify lld(1); apart from that there’s the `objcopy -T`, as a stopgap solution.
+The fundamental reason behind the format is that code typically uses PC-relative addressing (we could use the Descriptor ABI, which uses something similar to MIPS’ base pointer instead - but we don’t want to, for reasons that are outside of scope.)  Thus, every compartment needs to be mapped as a singular, contiguous piece of address space, with code and its data packed together and separate from other compartments, so that the whole compartment fits within the bounds set on PCC.
 
-An ELF file contains bits of executable along with information required to map it into memory, perform relocations, as well as some (whatever, really, it’s extensible) additional data for debuggers and such.  For executables and libraries, the central data structure is the program header table, aka PHDRs, aka segments.  It tells the kernel and rtld(1) what to map and where.  A typical PHDRs for a shared library would look like this:
+An ELF file contains bits of executable along with information required to map it into memory, perform relocations, and miscellaneous additional data for debuggers and such.  For executables and libraries, the central data structure is the program header table, aka PHDRs, aka segments.  It tells the kernel and rtld(1) what to map and where.  A typical PHDRs for a shared library would look like this:
 
 ```
 % llvm-readelf -l /lib/libutil.so.9  
@@ -104,5 +104,7 @@ In ELF, there’s another data structure orthogonal to segments: sections.  They
 ```
 
 XXX We will need to add metadata for rtld(1) to understand which program headers correspond to which compartment.  The format is not decided yet.  
+
+XXX We'll likely need to adjust the actual section contents where they depend on the file offset.
 
 XXX Typically, rtld(1) will do one mmap(2) for every LOAD entry.  This won’t scale.  It should be possible to modify the ELF format so that memory layout corresponds 1:1 to file layout.  We’ll lose BSS, wasting some disk space, but in return we could then map the whole executable with a single (writable and executable) mmap(2).  As it is now, the compiler inserts a weird padding between text and data; using ‘-omagic’ makes it right.
