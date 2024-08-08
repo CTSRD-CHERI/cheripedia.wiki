@@ -1,9 +1,6 @@
-Compartmentalized ELF
-==================
+Below is the description of the layout of ELF files produced by `objcopy -T`, as implemented in the c18n-objcopy branch.
 
-Below is the description of the layout of ELF files produced by “objcopy -T”, as implemented in the c18n-objcopy branch.
-
-The fundamental reason behind the format is that code typically uses PC-relative addressing (we could use the Descriptor ABI instead, uses something similar to MIPS’ base pointer instead - but we don’t want to, for reasons that are outside of scope.)  This means, every compartment needs to be mapped as a singular, contiguous piece of address space, with code and its data packed together and separate from other compartments.  The best way to achieve this is probably to modify lld(1); apart from that there’s the ‘objcopy -T’, as a stopgap solution.
+The fundamental reason behind the format is that code typically uses PC-relative addressing (we could use the Descriptor ABI instead, uses something similar to MIPS’ base pointer instead - but we don’t want to, for reasons that are outside of scope.)  This means, every compartment needs to be mapped as a singular, contiguous piece of address space, with code and its data packed together and separate from other compartments.  The best way to achieve this is probably to modify lld(1); apart from that there’s the `objcopy -T`, as a stopgap solution.
 
 An ELF file contains bits of executable along with information required to map it into memory, perform relocations, as well as some (whatever, really, it’s extensible) additional data for debuggers and such.  For executables and libraries, the central data structure is the program header table, aka PHDRs, aka segments.  It tells the kernel and rtld(1) what to map and where.  A typical PHDRs for a shared library would look like this:
 
@@ -77,7 +74,7 @@ Program Headers:
   DYNAMIC        0x215060 0x0000000000235060 0x0000000000235060 0x000160 0x000160 RW  0x8
 ```
 
-As you can see there are many more segments: each compartment has its own executable (“E”) code and its data segments next to it.  The way ‘objcopy -T’ works is by “extracting” contents from one shared object file and injecting it into another, adding PHDRs as required. 
+As you can see there are many more segments: each compartment has its own executable (“E”) code and its data segments next to it.  The way `objcopy -T` works is by “extracting” contents from one shared object file and injecting it into another, adding PHDRs as required. 
 In ELF, there’s another data structure orthogonal to segments: sections.  They aren’t really used during runtime, but they are still maintained because they make it easier to figure out what’s inside the ELF file.  When transplanting, objcopy(1) prepends a number to section names, so eg “.text” becomes “.1.text”.  You can see how segments and sections correspond to one another:
 
 ```
