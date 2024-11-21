@@ -8,7 +8,7 @@ Each PLT and its associated GOT are enumerated by a distinct tuple of `DT_JMPREL
 
 In addition, each compartment may have its own `PT_GNU_RELRO` ELF program header if the compartment contains one or more relro sections.
 
-Finally, a new `PT_CHERI_BOUNDS` ELF program header provides the PCC bounds needed for each compartment.  Note that this is provided for the default compartment so affects libraries and binaries without named compartments. 
+Finally, a new `PT_CHERI_BOUNDS` ELF program header provides the PCC bounds needed for each compartment.  Note that this is provided for all compartments including the default compartment.  Prior to this change, PCC capabilities have the bounds of the entire object (binary or shared library) on both Morello and CHERI-RISC-V.  After this change, PCC capabilities are now always constrained to a subset of addresses for the containing compartment.  This affects not just objects with multiple compartments, but every binary and library since the PCC bounds for the default compartment are narrower than "the entire object".
 
 # Runtime Loader Changes (rtld)
 In the [multi_pltgot](https://github.com/CTSRD-CHERI/cheribsd/compare/dev...bsdjhb:cheribsd:multi_gotplt) branch of CheriBSD, the userspace runtime loader has been modified to support compartmentalized binaries.  This required a few different changes:
