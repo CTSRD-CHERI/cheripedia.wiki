@@ -27,7 +27,7 @@ For testing purposes this branch also includes a simple test library named libmu
 There are 33 section headers, starting at offset 0x37e0:
 
 Section Headers:
-  [Nr] Name            Type            Address          Off    Size   ES   Lk Inf Al Flags
+  [Nr] Name              Type             Address          Off    Size   ES   Lk Inf Al Flags
   [ 0]                   NULL             0000000000000000 000000 000000 00   0   0  0  [0000000000000000]: 
   [ 1] .dynsym           DYNSYM           00000000000004a0 0004a0 0000f0 18   6   1  8  [0000000000000002]: ALLOC
   [ 2] .gnu.version      VERSYM           0000000000000590 000590 000014 02   1   0  2  [0000000000000002]: ALLOC
