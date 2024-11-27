@@ -1,3 +1,5 @@
+For the forward-looking linker-based approach, see https://github.com/CTSRD-CHERI/cheripedia/wiki/ELF-Compartments
+
 Below is the description of the layout of ELF files produced by `objcopy -T`, as implemented in the c18n-objcopy branch.
 
 The fundamental reason behind the format is that code typically uses PC-relative addressing (we could use the Descriptor ABI, which uses something similar to MIPS’ base pointer instead - but we don’t want to, for reasons that are outside of scope.)  Thus, every compartment needs to be mapped as a singular, contiguous piece of address space, with code and its data packed together and separate from other compartments, so that the whole compartment fits within the bounds set on PCC.
