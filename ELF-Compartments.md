@@ -1,8 +1,10 @@
 # Static Linker Changes (lld)
 
-This is a description of the approach used in the [multi_pltgot](https://github.com/CTSRD-CHERI/llvm-project/compare/dev...bsdjhb:cheri-llvm-project:multi_gotplt) branch of CHERI LLVM to create multiple compartments inside of an ELF executable or shared object.  Each ELF file contains at least one compartment (the "default" compartment) as well as zero or more named compartments.
+This is a description of the approach used in the `multi_pltgot` branches of [CHERI LLVM](https://github.com/CTSRD-CHERI/llvm-project/compare/dev...bsdjhb:cheri-llvm-project:multi_gotplt) and [Morello LLVM](https://git.morello-project.org/jhb/llvm-project/-/tree/multi_pltgot) to create multiple compartments inside of an ELF executable or shared object.  Each ELF file contains at least one compartment (the "default" compartment) as well as zero or more named compartments.
 
 Text and relro sections from input ELF object files can be assigned to compartments.  lld merges these together and groups its output sections by compartment.  lld also constructs distinct output sections such as GOTs and PLTs for each compartment.  Each GOT only contains slots (and associated relocations) for symbols required by that compartment.
+
+Each named compartment is described by a `PT_COMPARTMENT` ELF program header giving the address range of symbols belonging to a compartment.  The `ph_paddr` field of this program header does not contain a physical address.  Instead, it contains an offset into a new `.c18nstrtab` string table giving the name of the compartment.  The `.c18nstrtab` table is identified by a pair of new entries in `.dynamic`: `DT_C18NSTRTAB` gives the table's address, and `DT_C18NSTRTABSZ` gives the tables length.
 
 Each PLT and its associated GOT are enumerated by a distinct tuple of `DT_JMPREL`, `DT_PLTGOT`, and `DT_PLTRELSZ` entries in the ELF dynamic section.
 
@@ -19,6 +21,8 @@ In the [multi_pltgot](https://github.com/CTSRD-CHERI/cheribsd/compare/dev...bsdj
 * Support for multiple PT_GNU_RELRO segments.  This was pretty trivial but just meant iterating over the program headers when adjusting relro mapping permissions for an object.
 
 * Support for PT_CHERI_BOUNDS.  This required storing an array of suitable PCC capabilities in each Obj_Entry.  When deriving a capability for a code pointer, rtld now calls a helper function to find a suitable PCC capability containing the desired target address rather than using obj->text_rodata_cap directly.
+
+* Support for PT_COMPARTMENT.  When library compartmentalization is enabled, sub-library compartments are assigned unique compartment IDs and trampolines are used for calls between compartments within the same library.
 
 # Test Library (libmultigot)
 For testing purposes this branch also includes a simple test library named libmultigot which is built with three named compartments: "crc32", "one", and "two".  When linked by lld for CHERI-RISC-V, we can see the following ELF sections:
@@ -212,10 +216,6 @@ Dynamic section at offset 0x2c40 contains 27 entries:
 ```
 
 # Future Work
-
-- Porting to Morello LLVM to support Morello
-
-  The support for `PT_CHERI_BOUNDS` reimplements some local changes in Morello LLVM's lld, but in a different way (specifically it handles the PCC alignment in `morelloLinkerDefinedCapabilityAlign()`).  The other portions of `morelloLinkerDefinedCapabilityAlign()` which add padding to align linker set sections should possibly be implemented in `cheriCapabilityBoundsAlign()` first to simplify merging to Morello LLVM?
 
 - Switching to a policy file for composing compartments in the static linker
 
