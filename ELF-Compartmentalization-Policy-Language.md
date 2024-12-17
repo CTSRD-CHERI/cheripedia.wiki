@@ -14,9 +14,9 @@ Sample syntax:
 
 ```
 "compartments": [
-   "crc32": { "symbols": ["calculate_crc32c"] },
-   "one": { "files": ["one.*o", "oneb*.o"] },
-   "two": { "symbols": ["counter_str"] },
+  { "crc32": { "symbols": ["calculate_crc32c"] } },
+  { "one": { "files": ["one.*o", "oneb*.o"] } },
+  { "two": { "symbols": ["counter_str"] } } 
 ]
 ```
 
@@ -39,8 +39,8 @@ Sample syntax:
 ```
 "acls": [
   { "subject": { "name": "two" }, "permissions": "r", "object": { "name": "counter", "type": "symbol" } },
-  { "subject": { "name": "*" }, "permissions": "x", "object": {"name": "crc32", "type": "compartment" } }
-  { "subject": { "name": "*" }, "permissions": "x", "object": {"name": "one", "type": "compartment" } }
+  { "subject": { "name": "*" }, "permissions": "x", "object": {"name": "crc32","type": "compartment" } },
+  { "subject": { "name": "*" }, "permissions": "x", "object": {"name": "one", "type": "compartment" } },
   { "subject": { "name": "*" }, "permissions": "x", "object": {"name": "two", "type": "compartment" } }
 ]
 ```
