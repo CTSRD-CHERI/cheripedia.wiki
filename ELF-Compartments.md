@@ -10,7 +10,7 @@ Each PLT and its associated GOT are enumerated by a distinct tuple of `DT_JMPREL
 
 In addition, each compartment may have its own `PT_GNU_RELRO` ELF program header if the compartment contains one or more relro sections.
 
-Finally, a new `PT_CHERI_BOUNDS` ELF program header provides the PCC bounds needed for each compartment.
+Finally, a new `PT_CHERI_BOUNDS` ELF program header provides the PCC bounds needed for each compartment.  Since PCC bounds do not necessarily need to cover an entire compartment, `PT_CHERI_BOUNDS` for a compartment should be a subset of the corresponding `PT_COMPARTMENT` for compartments other than the default compartment.  Also, `PT_CHERI_BOUNDS` for the default compartment should not overlap with any `PT_COMPARTMENT` program headers.
 > **NOTE:** This is provided for all compartments including the default compartment.  Prior to this change, PCC capabilities had the bounds of the entire object (binary or shared library) on both Morello and CHERI-RISC-V.  After this change, PCC capabilities are now always constrained to a subset of addresses for the containing compartment.  This affects not just objects with multiple compartments, but every binary and library since the PCC bounds for the default compartment are narrower than "the entire object".
 
 # Runtime Loader Changes (rtld)
