@@ -2,15 +2,15 @@
 
 This is a description of the approach used in the `multi_pltgot` branches of [CHERI LLVM](https://github.com/CTSRD-CHERI/llvm-project/compare/dev...bsdjhb:cheri-llvm-project:multi_gotplt) and [Morello LLVM](https://git.morello-project.org/jhb/llvm-project/-/tree/multi_pltgot) to create multiple compartments inside of an ELF executable or shared object.  Each ELF file contains at least one compartment (the "default" compartment) as well as zero or more named compartments.
 
-Text and relro sections from input ELF object files can be assigned to compartments.  lld merges these together and groups its output sections by compartment.  lld also constructs distinct output sections such as GOTs and PLTs for each compartment.  Each GOT only contains slots (and associated relocations) for symbols required by that compartment.
+Text ~~and relro~~ sections from input ELF object files can be assigned to compartments.  lld merges these together and groups its output sections by compartment.  lld also constructs distinct output sections such as GOTs and PLTs for each compartment.  Each GOT only contains slots (and associated relocations) for symbols required by that compartment.
 
-Each named compartment is described by a `PT_COMPARTMENT` ELF program header giving the address range of symbols belonging to a compartment.  The `ph_paddr` field of this program header does not contain a physical address.  Instead, it contains an offset into a new `.c18nstrtab` string table giving the name of the compartment.  The `.c18nstrtab` table is identified by a pair of new entries in `.dynamic`: `DT_C18NSTRTAB` gives the table's address, and `DT_C18NSTRTABSZ` gives the tables length.
+Each named compartment is described by a `PT_C18N_NAME` ELF program header giving the address range of symbols belonging to a compartment.  The `ph_paddr` field of this program header does not contain a physical address.  Instead, it contains an offset into a new `.c18nstrtab` string table giving the name of the compartment.  The `.c18nstrtab` table is identified by a pair of new entries in `.dynamic`: `DT_C18N_STRTAB` gives the table's address, and `DT_C18N_STRTABSZ` gives the tables length.
 
 Each PLT and its associated GOT are enumerated by a distinct tuple of `DT_JMPREL`, `DT_PLTGOT`, and `DT_PLTRELSZ` entries in the ELF dynamic section.
 
 In addition, each compartment may have its own `PT_GNU_RELRO` ELF program header if the compartment contains one or more relro sections.
 
-Finally, a new `PT_CHERI_BOUNDS` ELF program header provides the PCC bounds needed for each compartment.  Since PCC bounds do not necessarily need to cover an entire compartment, `PT_CHERI_BOUNDS` for a compartment should be a subset of the corresponding `PT_COMPARTMENT` for compartments other than the default compartment.  Also, `PT_CHERI_BOUNDS` for the default compartment should not overlap with any `PT_COMPARTMENT` program headers.
+Finally, a new `PT_CHERI_PCC` ELF program header provides the PCC bounds needed for each compartment.  Since PCC bounds do not necessarily need to cover an entire compartment, `PT_CHERI_PCC` for a compartment should be a subset of the corresponding `PT_C18N_NAME` for compartments other than the default compartment.  Also, `PT_CHERI_PCC` for the default compartment should not overlap with any `PT_COMPARTMENT` program headers.
 > **NOTE:** This is provided for all compartments including the default compartment.  Prior to this change, PCC capabilities had the bounds of the entire object (binary or shared library) on both Morello and CHERI-RISC-V.  After this change, PCC capabilities are now always constrained to a subset of addresses for the containing compartment.  This affects not just objects with multiple compartments, but every binary and library since the PCC bounds for the default compartment are narrower than "the entire object".
 
 # Runtime Loader Changes (rtld)
@@ -20,9 +20,9 @@ In the [multi_pltgot](https://github.com/CTSRD-CHERI/cheribsd/compare/dev...bsdj
 
 * Support for multiple PT_GNU_RELRO segments.  This was pretty trivial but just meant iterating over the program headers when adjusting relro mapping permissions for an object.
 
-* Support for PT_CHERI_BOUNDS.  This required storing an array of suitable PCC capabilities in each Obj_Entry.  When deriving a capability for a code pointer, rtld now calls a helper function to find a suitable PCC capability containing the desired target address rather than using obj->text_rodata_cap directly.
+* Support for PT_CHERI_PCC.  This required storing an array of suitable PCC capabilities in each Obj_Entry.  When deriving a capability for a code pointer, rtld now calls a helper function to find a suitable PCC capability containing the desired target address rather than using obj->text_rodata_cap directly.
 
-* Support for PT_COMPARTMENT.  When library compartmentalization is enabled, sub-library compartments are assigned unique compartment IDs and trampolines are used for calls between compartments within the same library.
+* Support for PT_C18N_NAME.  When library compartmentalization is enabled, sub-library compartments are assigned unique compartment IDs and trampolines are used for calls between compartments within the same library.
 
 # Test Library (libmultigot)
 For testing purposes this branch also includes a simple test library named libmultigot which is built with three named compartments: "crc32", "one", and "two".  When linked by lld for CHERI-RISC-V, we can see the following ELF sections:
@@ -67,7 +67,7 @@ Section Headers:
   [32] .gnu_debuglink    PROGBITS         0000000000000000 0037c0 00001c 00   0   0  4  [0000000000000000]: 
 ```
 
-Here we can see that sections 20-21 belong to the "crc32" compartment, sections 22-23 to "one", sections 24-26 to "two", and the rest to the default compartment.  For the program headers, note the presence of a `PT_CHERI_BOUNDS` segment for each compartment:
+Here we can see that sections 20-21 belong to the "crc32" compartment, sections 22-23 to "one", sections 24-26 to "two", and the rest to the default compartment.  For the program headers, note the presence of a `PT_CHERI_PCC` segment for each compartment:
 
 ```
 Elf file type is DYN (Shared object file)
@@ -90,10 +90,10 @@ Program Headers:
   TLS            0x002f30 0x0000000000003f30 0x0000000000003f30 0x000000 0x000080 R   0x1
   DYNAMIC        0x002f40 0x0000000000004f40 0x0000000000004f40 0x000130 0x000130 RW  0x8
   GNU_RELRO      0x002f30 0x0000000000004f30 0x0000000000004f30 0x000140 0x0010d0 R   0x1
-  CHERI_BOUNDS   0x0007a0 0x00000000000007a0 0x00000000000007a0 0x002900 0x005900 R E 0x10
-  CHERI_BOUNDS   0x0030a8 0x00000000000070a8 0x00000000000070a8 0x000238 0x001238 R E 0x10
-  CHERI_BOUNDS   0x0032e0 0x00000000000092e0 0x00000000000092e0 0x000040 0x001040 R E 0x10
-  CHERI_BOUNDS   0x003320 0x000000000000b320 0x000000000000b320 0x0000f0 0x0010f0 R E 0x10
+  CHERI_PCC      0x0007a0 0x00000000000007a0 0x00000000000007a0 0x002900 0x005900 R E 0x10
+  CHERI_PCC      0x0030a8 0x00000000000070a8 0x00000000000070a8 0x000238 0x001238 R E 0x10
+  CHERI_PCC      0x0032e0 0x00000000000092e0 0x00000000000092e0 0x000040 0x001040 R E 0x10
+  CHERI_PCC      0x003320 0x000000000000b320 0x000000000000b320 0x0000f0 0x0010f0 R E 0x10
   GNU_EH_FRAME   0x002ba8 0x0000000000002ba8 0x0000000000002ba8 0x00003c 0x00003c R   0x4
   GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x0
 
