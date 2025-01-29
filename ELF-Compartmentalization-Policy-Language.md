@@ -6,18 +6,18 @@ To permit the use of various tools for examining and parsing policy files, the p
 
 # Compartment Composition
 
-The first top-level object defined in a policy file is the `compartments` object.  The value of this object is an array of compartment definitions.  For each compartment definition, the object name is the name of the compartment.  The definition of a compartment object is a tuple containing one or more of the following named arrays.  The compartment contains the union of all of the symbols described by these arrays.  Each array lists a collection of things that have the same type, and individual entries in each array are evaluated as regular shell globs.  The `symbols` array contains a list of ELF symbol names.  The `files` array contains a list of static linkage input files (object files).  An entry in the `files` array is matched against the basename of input files if the entry does not contain any path separator characters; otherwise it is matched against whatever path is provided on the linker command line.  An entry in the `compartments` array lists the names of other compartments.  This last array permits the grouping of multiple compartments together into equivalence classes.
+The first top-level object defined in a policy file is the `compartments` object.  The object is a map of compartment definitions.  For each compartment definition, the property name is the name of the compartment.  The value of a compartment property is a tuple containing one or more of the following named arrays.  The compartment contains the union of all of the symbols described by these arrays.  Each array lists a collection of things that have the same type, and individual entries in each array are evaluated as regular shell globs.  The `symbols` array contains a list of ELF symbol names.  The `files` array contains a list of static linkage input files (object files).  An entry in the `files` array is matched against the basename of input files if the entry does not contain any path separator characters; otherwise it is matched against whatever path is provided on the linker command line.  An entry in the `compartments` array lists the names of other compartments.  This last array permits the grouping of multiple compartments together into equivalence classes.
 
 > TBD: What about qualified (SO_NAME:<compart>) vs unqualified (<compart>) names for the compartment names in an equivalence class?
 
 Sample syntax:
 
 ```json
-"compartments": [
-  { "crc32": { "symbols": ["calculate_crc32c"] } },
-  { "one": { "files": ["one.*o", "oneb*.o"] } },
-  { "two": { "symbols": ["counter_str"] } } 
-]
+"compartments": {
+  "crc32": { "symbols": ["calculate_crc32c"] },
+  "one": { "files": ["one.*o", "oneb*.o"] },
+  "two": { "symbols": ["counter_str"] }
+}
 ```
 
 Note: The static linker assigns input sections from object files to compartments.  It is a link time error to assign symbols from the same input section to different named compartments.  However, if a symbol is defined in an input section but not explicitly assigned to a compartment, it will be assigned to whatever compartment contains that input section.  If no symbols in an input section are assigned to a compartment, the input section is assigned to the "default" compartment.
@@ -58,11 +58,11 @@ In some cases you may want to collect policies for a number of libraries in one 
 { "dsos": [
     {
       "foo.so.7": {
-        "compartments": [
-          { "crc32": { "symbols": ["calculate_crc32c"] } },
-          { "one": { "files": ["one.*o", "oneb*.o"] } },
-          { "two": { "symbols": ["counter_str"] } }
-        ],
+        "compartments": {
+          "crc32": { "symbols": ["calculate_crc32c"] },
+          "one": { "files": ["one.*o", "oneb*.o"] },
+          "two": { "symbols": ["counter_str"] }
+        },
         "acls": [
           { "subject": { "name": "two" }, "permissions": "r", "object": { "name": "counter", "type": "symbol" } },
           { "subject": { "name": "*" }, "permissions": "x", "object": {"name": "crc32", "type": "compartment" } },
