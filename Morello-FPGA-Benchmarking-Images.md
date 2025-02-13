@@ -29,3 +29,5 @@ poweroff
 Note that these are minimal images. Many non-critical libraries and utilities are missing, and almost all utilities are replaced with "cheribsdbox" (similar to BusyBox in a minimal Linux image), so benchmark dependencies should be minimised, and you may need to include extra files needed by your benchmark (either by putting them in `$EXTRA_FILES`, which will be merged into the root filesystem, or by editing cheribuild's disk_image.py). Kernel modules are also not included by default, so if you are using hwpmc.ko you will need to pass --disk-image-mfs-root/include-pmc to cheribuild.
 
 These images can be tested on real hardware by placing them in `/boot/kernel.foo/kernel`, selecting the desired kernel from the FreeBSD loader, running `set vfs.root.mountfrom=ufs:/dev/md0` (press Escape for a command line, and use the `menu` command to return to the menu) and booting.
+
+As with benchmarking on a real Morello system, be sure to follow [CheriBSD's benchmarking guidance](https://ctsrd-cheri.github.io/cheribsd-getting-started/benchmarking/index.html).
