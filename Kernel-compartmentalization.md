@@ -184,10 +184,10 @@ You can attach GDB to a bhyve or a QEMU process and interrupt the execution of a
   set $source_root="/path/to/cheri-kernel-c18n"
 
   target remote localhost:1234
-  eval "set sysroot %s/output/cheribsd-morello-purecap", $source_root
-  eval "set substitute-path %s/output/cheribsd-morello-purecap /", $source_root
-  eval "set debug-file-directory %s/output/cheribsd-morello-purecap/usr/lib/debug", $source_root
-  eval "file %s/output/cheribsd-morello-purecap/boot/kernel/kernel.full", $source_root
+  eval "set sysroot %s/output/rootfs-morello-purecap", $source_root
+  eval "set substitute-path %s/output/rootfs-morello-purecap /", $source_root
+  eval "set debug-file-directory %s/output/rootfs-morello-purecap/usr/lib/debug", $source_root
+  eval "file %s/output/rootfs-morello-purecap/boot/kernel/kernel.full", $source_root
   ```
 
   You have to set `$source_root` to an absolute path to your `cheri-kernel-c18n` directory.
