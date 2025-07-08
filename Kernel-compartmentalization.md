@@ -96,14 +96,12 @@ On CheriBSD/Morello, you can install QEMU with `pkg64 install qemu-cheri`.
 However, given the experimental nature of kernel-c18n, we recommend to build the latest revision of QEMU with cheribuild:
 
 ```
-./cheribuild.py qemu \
-  --source-root ~/cheri-kernel-c18n
+./cheribuild.py qemu --source-root ~/cheri-kernel-c18n
 ```
 
 Then, you can also use cheribuild to run a VM:
 ```
-  ./cheribuild.py run-morello-purecap \
-    --source-root ~/cheri-kernel-c18n
+  ./cheribuild.py run-morello-purecap --source-root ~/cheri-kernel-c18n
 ```
 
 # Incremental changes
@@ -171,12 +169,8 @@ You can attach GDB to a bhyve or a QEMU process and interrupt the execution of a
 * Compile GDB using the `cheri-14-kgdb` branch:
 
   ```
-  ./cheribuild.py gdb-native \
-    --source-root ~/cheri-kernel-c18n \
-    --gdb/git-revision origin/cheri-14-kgdb
+  ./cheribuild.py gdb --source-root ~/cheri-kernel-c18n
   ```
-
-  Alternatively, you could install the `gdb-cheri` package if you use CheriBSD/Morello as your host.
 
 * Create a GDB configuration file. For example in ~/kernel-c18n-gdbinit.txt:
 
@@ -211,7 +205,7 @@ You can attach GDB to a bhyve or a QEMU process and interrupt the execution of a
 * Run `gdb` with the above configuration:
 
   ```
-  ~/cheri-kernel-c18n/output/sdk/bin/gdb -x kernel-c18n-gdbinit.txt
+  ~/cheri-kernel-c18n/output/sdk/bin/gdb -x ~/kernel-c18n-gdbinit.txt
   ```
 
 ## Running QEMU with GDB
@@ -227,7 +221,7 @@ You can attach GDB to a bhyve or a QEMU process and interrupt the execution of a
 * Run `gdb` with the above configuration:
 
   ```
-  ~/cheri-kernel-c18n/output/sdk/bin/gdb -x kernel-c18n-gdbinit.txt
+  ~/cheri-kernel-c18n/output/sdk/bin/gdb -x ~/kernel-c18n-gdbinit.txt
   ```
 
 # Limitations
