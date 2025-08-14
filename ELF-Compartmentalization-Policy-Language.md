@@ -78,3 +78,14 @@ You could then use a command like the following extract each DSOs config to pass
 ```
 jq '.dsos[] | ."foo.so.7"' < dsos.policy
 ```
+
+# Alternate ACL Syntax
+
+A sketch for a simpler syntax for ACLs.  It assumes subjects are always compartments (so the value of `subject` is the compartment name, not an object) and permits multiple objects per rule.
+
+```json
+"acls": [
+  { "subject": "two", "permissions": "r", "objects": { "symbols": ["counter"] } },
+  { "subject": "*", "permissions": "x", "objects": { "compartments": ["crc32", "one", "two"] } }
+]
+```
