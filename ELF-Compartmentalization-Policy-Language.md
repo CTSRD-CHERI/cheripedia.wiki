@@ -81,7 +81,7 @@ jq '.dsos[] | ."foo.so.7"' < dsos.policy
 
 # Alternate ACL Syntax
 
-A sketch for a simpler syntax for ACLs.  It assumes subjects are always compartments (so the value of `subject` is the compartment name, not an object) and permits multiple objects per rule.
+A sketch for a simpler syntax for ACLs.  It assumes subjects are always compartments (so the value of `subject` is the compartment name, not an object) and permits multiple objects per rule.  The `object` member is replaced with an `objects` key which contains arrays of symbol and/or compartment globs in the `symbols` and `compartments` keys, respectively.
 
 ```json
 "acls": [
