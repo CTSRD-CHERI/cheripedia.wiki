@@ -85,7 +85,7 @@ A sketch for a simpler syntax for ACLs.  It assumes subjects are always compartm
 
 ```json
 "acls": [
-  { "subject": "two", "permissions": "r", "objects": { "symbols": ["counter"] } },
-  { "subject": "*", "permissions": "x", "objects": { "compartments": ["crc32", "one", "two"] } }
+  { "subject": "two", "permissions": "r", "symbols": ["counter"] },
+  { "subject": "*", "permissions": "x", "compartments": ["crc32", "one", "two"] }
 ]
 ```
