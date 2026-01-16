@@ -1,15 +1,20 @@
 This page describes how to get started with kernel compartmentalization (kernel-c18n) in CheriBSD.
 Currently, the implementation of this feature supports only Arm Morello and is being developed in the [kernel-c18n branch](https://github.com/CTSRD-CHERI/cheribsd/tree/kernel-c18n) of CheriBSD.
-You also need to use the [kernel-c18n branch](https://git.morello-project.org/morello/llvm-project/-/tree/kernel-c18n) of CHERI LLVM for Morello to build the kernel-c18n CheriBSD branch.
+You also need to use the [c18n_policy branch](https://git.morello-project.org/morello/llvm-project/-/tree/c18n_policy) of CHERI LLVM for Morello to build the kernel-c18n CheriBSD branch.
 
-We use the separate CHERI LLVM for Morello branch to make sure it stays compatible with the kernel implementation.
-Historically it differed from the morello/dev branch and currently its main purpose is to track the [c18n_policy branch](https://git.morello-project.org/morello/llvm-project/-/commits/c18n_policy) that is used in the user-space sub-library compartmentalization.
+The current implementation supports SMP and is capable of handling workflows like the KDE-graphical stack, ZFS, DTrace, as shipped in the `dev` branch of CheriBSD.
 
 # Setup
 
-You can run the kernel-c18n branch natively on Arm Morello using the Type-2 hypervisor bhyve or by emulating it under QEMU either on Arm Morello or other platforms.
+You can run the kernel-c18n branch natively on Arm Morello, directly as a host operating system, using the Type-2 hypervisor bhyve or by emulating it under QEMU either on Arm Morello or other platforms.
 To make modifications in how the kernel should be compartmentalized, you have to prepare a work environment that lets you rebuild a disk image for a VM.
 In the future, kernel-c18n will be included in CheriBSD releases and users will be able to either select the compartmentalized kernel on boot or make it default in their setup.
+
+## Installing as a host operating system
+
+The CheriBSD's CI infrastructure builds and publishes snapshots of the kernel-c18n branch on a regular basis. You can find them at [download.CheriBSD.org](https://download.cheribsd.org/snapshots/kernel-c18n/).
+
+In order to install kernel-c18n as the host operating system, follow guidelines described in the [Getting Started with CheriBSD guide](https://ctsrd-cheri.github.io/cheribsd-getting-started/morello-install/index.html) with the [latest](https://download.cheribsd.org/snapshots/kernel-c18n/arm64/aarch64c/latest/cheribsd-memstick-kernel-c18n-arm64-aarch64c-2026-01-14.img.xz) snapshot of an installer image of kernel-c18n instead of a release image.
 
 ## Building a disk image
 
@@ -33,16 +38,16 @@ In order to build kernel-c18n for the first time:
     --source-root ~/cheri-kernel-c18n \
     --cheribsd-morello-purecap/kernel-config GENERIC-MORELLO-PURECAP-COMPARTMENTS \
     --cheribsd-morello-purecap/git-revision origin/kernel-c18n \
-    --morello-llvm/git-revision origin/kernel-c18n
+    --morello-llvm/git-revision origin/c18n_policy
   ```
 
 The above command uses a custom source root directory (`--source-root`) not to conflict with other cheribuild workflows as it uses a custom LLVM branch.
 cheribuild allows to specify custom build directories for CheriBSD and other projects but not for LLVM.
-By using a single source root directory for all cheribuild workflows, we would be forced to use the kernel-c18n branch of LLVM for all environments.
+By using a single source root directory for all cheribuild workflows, we would be forced to use the c18n_policy branch of LLVM for all environments.
 
 When building CheriBSD and its disk image, the above command makes the kernel `GENERIC-MORELLO-PURECAP-COMPARTMENTS` the default one.
-This kernel implements kernel-c18n on top of `GENERIC-MORELLO-PURECAP` that you would in `dev` or release branches of CheriBSD.
-In addition to kernel-c18n support, it disables some features not to include the zlib compression library in the kernel itself but allow a user to dynamically load the `zlib` kernel module.
+This kernel implements kernel-c18n on top of `GENERIC-MORELLO-PURECAP` that you can find in `dev` or release branches of CheriBSD.
+In addition to the kernel-c18n support, it disables some features not to include the zlib compression library in the kernel itself but allow a user to dynamically load the `zlib` kernel module.
 
 You can find the explanation on cheribuild's flags in the output of:
 
@@ -149,7 +154,7 @@ and paste into `~/.config/kernel-c18n-cheribuild.json`:
 		"git-revision": "origin/kernel-c18n"
 	},
 	"morello-llvm": {
-		"git-revision": "origin/kernel-c18n"
+		"git-revision": "origin/c18n_policy"
 	}
 }
 ```
@@ -234,11 +239,6 @@ The current limitations include:
 * The kernel supports only Arm Morello
 
   We plan to add CHERI-RISC-V support.
-
-* The kernel runs only under bhyve and QEMU
-
-  You cannot run it directly on Arm Morello hardware due to missing SMP support.
-We plan to extend the implementation to allow that, e.g. to run the GUI stack with the user-space library-based compartmentalization and the kernel compartmentalization.
 
 * Debuggers do not unwind stacks
 
