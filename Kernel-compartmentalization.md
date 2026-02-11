@@ -1,6 +1,8 @@
+**DISCLAIMER: The design and implementation of this project are still in progress and are not ready for security nor performance evaluations.**
+
 This page describes how to get started with kernel compartmentalization (kernel-c18n) in CheriBSD.
 Currently, the implementation of this feature supports only Arm Morello and is being developed in the [kernel-c18n branch](https://github.com/CTSRD-CHERI/cheribsd/tree/kernel-c18n) of CheriBSD.
-You also need to use the [c18n_policy branch](https://git.morello-project.org/morello/llvm-project/-/tree/c18n_policy) of CHERI LLVM for Morello to build the kernel-c18n CheriBSD branch.
+You also need to use the [c18n_acl branch](https://git.morello-project.org/morello/llvm-project/-/tree/c18n_acl) of CHERI LLVM for Morello to build the kernel-c18n CheriBSD branch.
 
 The current implementation supports SMP and is capable of handling workflows like the KDE-graphical stack, ZFS, DTrace, as shipped in the `dev` branch of CheriBSD.
 
@@ -28,22 +30,47 @@ In order to build kernel-c18n for the first time:
   git clone https://github.com/CTSRD-CHERI/cheribuild
   ```
 
-* Follow [pre-build setup steps of cheribuild.py](https://github.com/CTSRD-CHERI/cheribuild#pre-build-setup)
+* If you use CheriBSD and you do not want to compile CHERI LLVM for Morello but use a pre-compiled package with the toolchain instead:
 
-* Compile the branches of CHERI LLVM for Morello and CheriBSD, and build a disk image for use with bhyve or QEMU:
+  * Install dependencies of cheribuild:
 
-  ```
-  ./cheribuild.py disk-image-morello-purecap \
-    --include-dependencies \
-    --source-root ~/cheri-kernel-c18n \
-    --cheribsd-morello-purecap/kernel-config GENERIC-MORELLO-PURECAP-COMPARTMENTS \
-    --cheribsd-morello-purecap/git-revision origin/kernel-c18n \
-    --morello-llvm/git-revision origin/c18n_policy
-  ```
+    ```
+    sudo pkg64 install cmake llvm-morello-c18n ninja pkgconf python3
+    ```
+
+    ```
+    sudo pkg64c install gmake texinfo
+    ```
+
+  * Compile the branch of CheriBSD and build a disk image for use with bhyve or QEMU:
+
+    ```
+    ./cheribuild.py cheribsd-morello-purecap disk-image-morello-purecap \
+      --source-root ~/cheri-kernel-c18n \
+      --cheribsd-morello-purecap/kernel-config GENERIC-MORELLO-PURECAP-COMPARTMENTS \
+      --cheribsd-morello-purecap/git-revision origin/kernel-c18n \
+      --cheribsd/toolchain custom \
+      --cheribsd/toolchain-path /usr/local64/llvm-morello-c18n
+    ```
+
+* In other cases:
+
+  * Follow [pre-build setup steps of cheribuild.py](https://github.com/CTSRD-CHERI/cheribuild#pre-build-setup)
+
+  * Compile the branches of CHERI LLVM for Morello and CheriBSD, and build a disk image for use with bhyve or QEMU:
+
+    ```
+    ./cheribuild.py disk-image-morello-purecap \
+      --include-dependencies \
+      --source-root ~/cheri-kernel-c18n \
+      --cheribsd-morello-purecap/kernel-config GENERIC-MORELLO-PURECAP-COMPARTMENTS \
+      --cheribsd-morello-purecap/git-revision origin/kernel-c18n \
+      --morello-llvm/git-revision origin/c18n_acl
+    ```
 
 The above command uses a custom source root directory (`--source-root`) not to conflict with other cheribuild workflows as it uses a custom LLVM branch.
 cheribuild allows to specify custom build directories for CheriBSD and other projects but not for LLVM.
-By using a single source root directory for all cheribuild workflows, we would be forced to use the c18n_policy branch of LLVM for all environments.
+By using a single source root directory for all cheribuild workflows, we would be forced to use the c18n_acl branch of LLVM for all environments.
 
 When building CheriBSD and its disk image, the above command makes the kernel `GENERIC-MORELLO-PURECAP-COMPARTMENTS` the default one.
 This kernel implements kernel-c18n on top of `GENERIC-MORELLO-PURECAP` that you can find in `dev` or release branches of CheriBSD.
@@ -119,7 +146,9 @@ If you make changes to the kernel and nothing else, you can quickly rebuild a di
   --skip-update \
   --skip-world \
   --cheribsd/fast \
-  --cheribsd-morello-purecap/kernel-config GENERIC-MORELLO-PURECAP-COMPARTMENTS
+  --cheribsd-morello-purecap/kernel-config GENERIC-MORELLO-PURECAP-COMPARTMENTS \
+  --cheribsd/toolchain custom \
+  --cheribsd/toolchain-path /usr/local64/llvm-morello-c18n
 ```
 
 The above command:
@@ -147,14 +176,16 @@ and paste into `~/.config/kernel-c18n-cheribuild.json`:
 	"skip-update": true,
 	"skip-world": true,
 	"cheribsd": {
-		"fast": true
+		"fast": true,
+		"toolchain": "custom",
+		"toolchain-path": "/usr/local64/llvm-morello-c18n"
 	},
 	"cheribsd-morello-purecap": {
 		"kernel-config": "GENERIC-MORELLO-PURECAP-COMPARTMENTS",
 		"git-revision": "origin/kernel-c18n"
 	},
 	"morello-llvm": {
-		"git-revision": "origin/c18n_policy"
+		"git-revision": "origin/c18n_acl"
 	}
 }
 ```
