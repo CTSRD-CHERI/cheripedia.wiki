@@ -260,6 +260,32 @@ You can attach GDB to a bhyve or a QEMU process and interrupt the execution of a
   ~/cheri-kernel-c18n/output/sdk/bin/gdb -x ~/kernel-c18n-gdbinit.txt
   ```
 
+# Policies
+
+The kernel-c18n branch includes the following example compartmentalization policies:
+
+* TCB:
+
+  * [sys/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json)
+  * [sys/kern/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/kern/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json)
+  * [sys/libkern/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/libkern/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json)
+
+* libkern:
+
+  * [sys/libkern/kernel.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/libkern/kernel.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json)
+
+* The rest of kernel:
+
+  * [sys/kern/kernel.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/kern/kernel.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json)
+
+* zlib kernel module:
+
+  * [sys/modules/zlib/zlib.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/modules/zlib/zlib.json)
+
+* zfs kernel module:
+
+  * [sys/modules/zfs/zfs.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/modules/zfs/zfs.json)
+
 # Limitations
 
 The current implementation of kernel-c18n is a prototype of a compartmentalization model that we envision to be included in the `dev` branch of CheriBSD.
