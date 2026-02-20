@@ -114,7 +114,7 @@ To do that:
 In order to stop your VM, use:
 
 ```
-sudo sysctl hw.vmm.destroy=kernel-c18n
+sudo bhyvectl --destroy --vm=kernel-c18n
 ```
 
 ## Running a VM with QEMU
