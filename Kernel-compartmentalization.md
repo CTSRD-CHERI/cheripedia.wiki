@@ -198,7 +198,69 @@ Note that the minimal disk image does not include all kernel modules.
 
 # Debugging
 
-You can attach GDB to a bhyve or a QEMU process and interrupt the execution of a kernel to investigate the state of compartments.
+To investigate the state of compartments, you can:
+
+* Enter DDB in a bhyve session, or
+
+* Attach GDB to a bhyve process or a QEMU process.
+
+In both cases, the execution of the kernel will be interrupted as you enter a debugger.
+
+## DDB commands
+
+You can enter DDB by running the following command in a bhyve session:
+
+```
+sysctl debug.kdb.enter=1
+```
+
+Additional DDB commands implemented in kernel-c18n are:
+
+* `kldstat` lists compartments in the system:
+
+  ```
+  db> kldstat
+  Id Refs Address            Size               Name
+   1    3 0xffff000000000000 0x9640ed8          kernel
+          0x0                0xffffffffffffffff executive
+          0xffff000007feadd0 0x13a82b6          kernel
+          0xffff000009393090 0x82f0             libkern
+   2    1 0xffff0000a6600000 0xb3000            zlib.ko
+          0xffff0000a6600000 0xb3000            default
+          0xffff0000a6623860 0x202e0            allocator
+          0xffff0000a6653b40 0x21380            module
+          0xffff0000a6684ec0 0x2db00            zlib
+  ```
+
+* `c18nstat` lists contexts of all compartments in the system:
+
+  ```
+  db> c18nstat
+  ADDRESS               CID CNAME                  PID    TID COMM                 TDNAME
+  *                       1 executive                *      * *                    *
+  0xffff000009137520      2 kernel                   0 100000 kernel               swapper
+  (...)
+  0xffffa0000144ff30      5 module                 895 100081 zlibtest             zlibtest
+  0xffffa00001450000      6 zlib                   895 100081 zlibtest             zlibtest
+  ```
+
+* `show compartment <address>` prints details of the compartment context at `<address>`:
+
+  ```
+  db> show compartment 0xffffa00001450000
+  Compartment at 0xffffa00001450000:
+   id: 6
+   name: zlib
+   base capability: 0xffff0000a6685140 [rwxRW,0xffff0000a6685140-0xffff0000a66b29c0]
+   stack pointer: 0xffff000088ac2ff0 [rwxRW,0xffff000088abc000-0xffff000088ac3000]
+   proc (pid 895): 0xffff000089cc81a0
+   proc command: zlibtest
+   thread (tid 100081): 0xffff000089cbd380
+   thread name: zlibtest
+   imported symbols:
+     deflateReset
+     (...)
+  ```
 
 ## Preparing GDB
 
