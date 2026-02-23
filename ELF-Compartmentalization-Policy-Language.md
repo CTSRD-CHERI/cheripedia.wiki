@@ -20,7 +20,7 @@ Sample syntax:
 }
 ```
 
-Note: The static linker assigns input sections from object files to compartments.  It is a link time error to assign symbols from the same input section to different named compartments.  However, if a symbol is defined in an input section but not explicitly assigned to a compartment, it will be assigned to whatever compartment contains that input section.  If no symbols in an input section are assigned to a compartment, the input section is assigned to the "default" compartment.
+Note: The static linker assigns input sections from object files to compartments.  It is a link time error to assign symbols from the same input section to different named compartments.  However, if a symbol is defined in an input section but not explicitly assigned to a compartment, it will be assigned to whatever compartment contains that input section.  If no symbols in an input section are assigned to a compartment, the input section is assigned to the "default" compartment.  Since the static linker can only work at the granularity of input sections, symbols that the policy wishes to place in different compartments must reside in different input sections.  This can be accomplished either by refactoring source code or using compiler flags such as `-ffunction-sections` and `-fdata-sections`.
 
 # Access Control Rules
 
