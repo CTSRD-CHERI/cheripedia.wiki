@@ -4,28 +4,33 @@ This is a description of the approach used in the `c18n_policy` branches of [CHE
 
 Text and data sections from input ELF object files can be assigned to compartments.  lld merges these together and groups its output sections by compartment.  lld also constructs distinct output sections such as GOTs and PLTs for each compartment.  Each GOT only contains slots (and associated relocations) for symbols required by that compartment.
 
-Each named compartment is described by a `PT_C18N_NAME` ELF program header giving the address range of symbols belonging to a compartment.  The `ph_paddr` field of this program header does not contain a physical address.  Instead, it contains an offset into a new `.c18nstrtab` string table giving the name of the compartment.  The `.c18nstrtab` table is identified by a pair of new entries in `.dynamic`: `DT_C18N_STRTAB` gives the table's address, and `DT_C18N_STRTABSZ` gives the tables length.
+Each named compartment is described by one or more `PT_C18N_NAME` ELF program headers giving the address range of a set of symbols belonging to a compartment.  The `ph_paddr` field of this program header does not contain a physical address.  Instead, it contains an offset into a new `.c18nstrtab` string table giving the name of the compartment.  The `.c18nstrtab` table is identified by a pair of new entries in `.dynamic`: `DT_C18N_STRTAB` gives the table's address, and `DT_C18N_STRTABSZ` gives the tables length.
 
 Each PLT and its associated GOT are enumerated by a distinct tuple of `DT_JMPREL`, `DT_PLTGOT`, and `DT_PLTRELSZ` entries in the ELF dynamic section.
 
 In addition, each compartment may have its own `PT_GNU_RELRO` ELF program header if the compartment contains one or more relro sections.
 
-Finally, a new `PT_CHERI_PCC` ELF program header provides the PCC bounds needed for each compartment.  Since PCC bounds do not necessarily need to cover an entire compartment, the sections covered by `PT_CHERI_PCC` for a compartment should be a subset of the corresponding `PT_C18N_NAME` for compartments other than the default compartment.  lld ensures that PCC bounds are exactly representable by aligning the first ELF section covered by each PCC bounds as well as the ELF section after the last ELF section covered.  This can result in a padding gap at the end of a `PT_CHERI_PCC` that is not associated with any ELF section.  Note that this padding is not included in `PT_C18N_NAME` if it occurs at the end of a compartment.  `PT_CHERI_PCC` for the default compartment should not overlap with any `PT_C18N_NAME` program headers.
+Finally, a new `PT_CHERI_PCC` ELF program header provides the PCC bounds needed for each compartment.  Since PCC bounds do not necessarily need to cover an entire compartment, the sections covered by `PT_CHERI_PCC` for a compartment should be a subset of one of the `PT_C18N_NAME` segments for compartments other than the default compartment.  lld ensures that PCC bounds are exactly representable by aligning the first ELF section covered by each PCC bounds as well as the ELF section after the last ELF section covered.  This can result in a padding gap at the end of a `PT_CHERI_PCC` that is not associated with any ELF section.  Note that this padding is not included in `PT_C18N_NAME` if it occurs at the end of a compartment.  `PT_CHERI_PCC` for the default compartment should not overlap with any `PT_C18N_NAME` program headers.
 > **NOTE:** This is provided for all compartments including the default compartment.  Prior to this change, PCC capabilities had the bounds of the entire object (binary or shared library) on both Morello and CHERI-RISC-V.  After this change, PCC capabilities are now always constrained to a subset of addresses for the containing compartment.  This affects not just objects with multiple compartments, but every binary and library since the PCC bounds for the default compartment are narrower than "the entire object".
 
+The assignment of input sections to compartments is dictated by one more or JSON policy files passed to lld via the `--compartment-policy` linker flag.  The format of this policy file is described [here](ELF-Compartmentalization-Policy-Language).
+
 # Runtime Loader Changes (rtld)
-In the [multi_pltgot](https://github.com/CTSRD-CHERI/cheribsd/compare/dev...bsdjhb:cheribsd:multi_gotplt) branch of CheriBSD, the userspace runtime loader has been modified to support compartmentalized binaries.  This required a few different changes:
+In CheriBSD, the userspace runtime loader has been modified to support compartmentalized binaries.  This required a few different changes:
 
-* A new Plt_Entry structure contains the information about a PLT including its associated GOT and PLT as well as a back pointer to the associated Obj_Entry.  The reserved entries at the start of the GOT used by the PLT0 stub now store a pointer to the relevant Plt_Entry structure instead of the Obj_Entry pointer.
+* A new Plt_Entry structure contains the information about a PLT including its associated GOT and PLT as well as a back pointer to the associated Obj_Entry.  The reserved entries at the start of the GOT used by the PLT0 stub now store a pointer to the relevant Plt_Entry structure instead of the Obj_Entry pointer. ([6210bc2](https://github.com/CTSRD-CHERI/cheribsd/commit/6210bc2c2166cace54f8fd3c65f47a35e55f9136))
 
-* Support for multiple PT_GNU_RELRO segments.  This was pretty trivial but just meant iterating over the program headers when adjusting relro mapping permissions for an object.
+* Support for multiple PT_GNU_RELRO segments.  This was pretty trivial but just meant iterating over the program headers when adjusting relro mapping permissions for an object.  This has also been merged upstream into FreeBD. ([34ea0d6](https://github.com/CTSRD-CHERI/cheribsd/commit/34ea0d66106179ca9b744c72a45df158f7eaa103))
 
-* Support for PT_CHERI_PCC.  This required storing an array of suitable PCC capabilities in each Obj_Entry.  When deriving a capability for a code pointer, rtld now calls a helper function to find a suitable PCC capability containing the desired target address rather than using obj->text_rodata_cap directly.
+* Support for PT_CHERI_PCC.  This required storing an array of suitable PCC capabilities in each Obj_Entry.  When deriving a capability for a code pointer, rtld now calls a helper function to find a suitable PCC capability containing the desired target address rather than using obj->text_rodata_cap directly. ([1e885c7](https://github.com/CTSRD-CHERI/cheribsd/commit/1e885c746c5d25687af514ce15d9dc2becb9062e))
 
-* Support for PT_C18N_NAME.  When library compartmentalization is enabled, sub-library compartments are assigned unique compartment IDs and trampolines are used for calls between compartments within the same library.
+* Support for PT_C18N_NAME.  When library compartmentalization is enabled, sub-library compartments are assigned unique compartment IDs and trampolines are used for calls between compartments within the same library. ([336707d](https://github.com/CTSRD-CHERI/cheribsd/commit/336707d3a0588007d70b690c143667e2004ac0b8), [70bde93](https://github.com/CTSRD-CHERI/cheribsd/commit/70bde93065cfda45c9c2e3a62505bbc7d8e9d648))
 
-# Test Library (libmultigot)
-For testing purposes this branch also includes a simple test library named libmultigot which is built with three named compartments: "crc32", "one", and "two".  When linked by lld for CHERI-RISC-V, we can see the following ELF sections:
+# Test Library (libmultigot) (Historical)
+
+> **NOTE:** This section is a bit stale.  It does not show C18N_NAME segments, and CHERI-RISC-V now supports PLTs and lazy symbol resolution.  c18n policies are also now used in CheriBSD directly, and the lld changes include several tests that generate small DSOs that can be examined with objdump and readelf.
+
+For initial testing purposes, the [multi_gotplt](https://github.com/bsdjhb/cheribsd/tree/multi_gotplt) branch of CheriBSD includes a simple test library named libmultigot which is built with three named compartments: "crc32", "one", and "two".  When linked by lld for CHERI-RISC-V, we can see the following ELF sections:
 
 ```
 There are 33 section headers, starting at offset 0x37e0:
@@ -217,28 +222,34 @@ Dynamic section at offset 0x2c40 contains 27 entries:
 
 # Future Work
 
-- Switching to a policy file for composing compartments in the static linker
-
-  Right now input object files are bound to compartments via command line arguments passed to lld.  Specifically, -compartment=<name> binds the subsequent input object files to the named compartment.  An empty name can be used to revert back to the default compartment (which you will want to do so that crtend.o ends up in the same compartment as crtbegin.o).  This should be replaced by some sort of input file that describes the binding of input files / symbols to compartments given via a single additional flag to lld.
-
 - Support for dynamic linkage policy
 
-  This will require an input file enumerating the permissions / ACLs for how compartments can interact with symbols passed to the static linker.  The static linker needs to pass this information along to the runtime loader.  One possible scheme for this is sketched out below:
+  This will require extending the JSON format to support enumerating the permissions / ACLs for how compartments can interact with symbols passed to the static linker.  The static linker needs to pass this information along to the runtime loader.  One possible scheme for this is sketched out below:
 
   For CHERI compartments, policy enforcement centers on how to populate GOT entries (can a GOT entry be populated based on the symbol a relocation points to, what permissions can the capability stored in that GOT entry contain, and do code pointers indirect through a trampoline).  This means that ultimately the subject of each decision is the GOT entry (which can be named by its address) and the target the GOT entry points to (which can also be named by its address).  Note that in some cases, targets of GOT entries are not associated with a named symbol (but instead are just relative to the base of the current object).
 
-  However, policies are more usefully expressed using names, either of symbols, or of compartments.  Symbols can be mapped to addresses using symbol tables, but another scheme is needed to map compartment names to one or more address ranges.  To support this, compartments would be enumerated and named by a new `PT_CHERI_COMPARTMENT` program header.  Some otherwise unused field in this header (maybe alignment?) would be reused to instead be an index into the string table which defines the compartment's name.  The address range of the segment would cover the relevant addresses of subjects or objects associated with the compartment.  Note that this approach permits multiple, disjoint segments for the same compartment if necessary.
+  However, policies are more usefully expressed using names, either of symbols, or of compartments.  To handle arbitrary addresses, the `PT_C18N_NAME` program headers can be used to map addresses to compartment names.
 
   In practice, the subject of a rule will always be a compartment rather than a function since all functions within a compartment share the same collective rights as represented in the compartment's GOTs.  And the address of the GOT entry can be mapped to a compartment name.  The target of a GOT entry can be named either by a symbol (if the associated ELF relocation references a symbol) or by the compartment containing the definition of that symbol.
 
-  The ACL rules themselves could be encoded in a compact, binary format as a table of fixed-length entries.  Each entry would contain a structure along the lines of:
+  The ACL rules themselves could be encoded in a compact, binary format as a table of fixed-length entries in a new `.c18nacl` section with a new section type `SHT_C18N_ACL`.  Each entry would contain a structure along the lines of:
 
   ```
-  struct linkage_acl {
-     Elf_Word   subject;
-     Elf_Word   object;
-     Elf_Word   permissions;
-  };
+  struct {
+     Elf_Word   acl_subject;
+     Elf_Word   acl_object;
+     Elf_Word   acl_perms;
+  } Elf_Acl;
   ```
 
-  Where individual flags in the `permissions` word would include Read, Write, Execute, ExecuteWithoutTrampoline bits as well as an additional bit to determine the type of `object` (either compartment or symbol).  Both `symbol` and `object` would contain indices to strings stored in the string table.  This table would need to be part of a read-only loadable segment in the object file similar to the string table.  It may be useful to have a dedicated program header (`PT_CHERI_LINKAGE_ACLS` or some such), but it will almost certainly need an additional set of dynamic entries giving the address (`DT_LINKAGE_ACLS`) and size (`DT_LINKAGE_ACLSSZ`) that can be consumed by the runtime loader.
+  Where individual flags in the `permissions` word would include Read, Write, and Execute bits as well as an additional bit to determine the type of `object` (either compartment or symbol).  Both `symbol` and `object` would contain indices to strings stored in the string table.  This table would need to be part of a read-only loadable segment in the object file similar to the string table.  The table would be identified by an additional set of dynamic entries giving the address (`DT_C18N_ACL`) and size (`DT_C18N_ACLSZ`) that can be consumed by the runtime loader.
+
+  This static linker side of this scheme is currently implemented in the `c18n_acl` branches in CHERI and Morello LLVM.
+
+  However, this scheme require the dynamic linker to re-parse work already handled by the static linker when populating GOT entries.  For relative relocations, the static linker is already able to enforce ACL rules at runtime by restricting the permissions (via capreloc or the permissions word in Morello's fragment format).  A simpler scheme would be to adopt additional relocation types to indicate the effective permissions of capabilities, current just one to request read-only capabilities for writable data (due to a "read-only" ACL).
+
+  In addition, there is a potential desire to turn ACL violations into runtime failures rather than link time failures.  This could be accomplished in the second scheme by defining another relocation type that uses empty permissions.
+
+- Compartment Properties
+
+  There appears to be a need for compartment "properties" to describe other compartment-wide properties that are not well-suited to ACL rules.  For example, it may be desirable to tag certain compartments as requiring Morello's Executive permission, or to tag compartments as safe to use without trampolines (e.g. the compartment containing the definition of memcpy()).  This would be supported by a new "properties" array under each compartment containing either a list of keys (or probably key-value pairs).  The property name (and value) strings would not be parsed directly by lld, but passed through to the dynamic linker for interpretation.  The strings would be added to the `.c18nstrtab` string table, and a new table (likely identified by a new pair of dynamic entries such as `DT_C18N_PROPERTY[SZ]`) would contain a structure of 3 words each of which would be an offset into the string table giving a compartment name, property name, and property value.
