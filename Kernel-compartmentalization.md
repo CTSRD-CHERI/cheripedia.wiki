@@ -103,7 +103,7 @@ To do that:
     -m 1G \
     -c 1 \
     -s 0,hostbridge \
-    -s 1,virtio-blk,~/cheri-kernel-c18n/output/cheribsd-morello-purecap.img \
+    -s 1,virtio-blk,$HOME/cheri-kernel-c18n/output/cheribsd-morello-purecap.img \
     -o bootrom=/usr/local/share/u-boot/u-boot-bhyve-arm64/u-boot.bin \
     -o console=stdio \
     kernel-c18n
@@ -294,7 +294,7 @@ Additional DDB commands implemented in kernel-c18n are:
     -m 1G \
     -c 1 \
     -s 0,hostbridge \
-    -s 1,virtio-blk,~/cheri-kernel-c18n/output/cheribsd-morello-purecap.img \
+    -s 1,virtio-blk,$HOME/cheri-kernel-c18n/output/cheribsd-morello-purecap.img \
     -o bootrom=/usr/local/share/u-boot/u-boot-bhyve-arm64/u-boot.bin \
     -o console=stdio \
     kernel-c18n
