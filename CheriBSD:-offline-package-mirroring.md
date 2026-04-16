@@ -28,10 +28,10 @@ You can install the package with `make install` or simply use the binary `src/pk
 ## Available packages
 
 CheriBSD includes four sets of packages:
- - aarch64c - pure-capability packages (~10K packages)
- - aarch64 - hybrid packages (>20k packages)
- - aarch64cb - benchmark ABI packages (see [Early performance results from the prototype Morello microarchitecture](https://ctsrd-cheri.github.io/morello-early-performance-results/)
- - aarch64c-debug - pure-capability packages build without optimization and with debug info
+ - aarch64c - pure-capability packages, managed with `pkg64c` (~10K packages)
+ - aarch64 - hybrid packages, managed with `pkg64` (>20k packages)
+ - aarch64cb - benchmark ABI packages, managed with `pkg64cb` (see [Early performance results from the prototype Morello microarchitecture](https://ctsrd-cheri.github.io/morello-early-performance-results/)
+ - aarch64c-debug - pure-capability packages build without optimization and with debug info, managed with `pkg64c -r CheriBSD-debug` 
 
 Most users will be concerned with aarch64c and aarch64 and this guide focuses on them.
 
@@ -43,7 +43,7 @@ Most users will be concerned with aarch64c and aarch64 and this guide focuses on
   - `cheri-vm-support` - Supporting bits for the bhyve VM
 - aarch64
   - `cheri-desktop-hybrid-extras` - Meta package which installs desktop bits that aren't ported to CHERI yet
-  - `llvm-base` - Installs links in `/usr/bin/{cc,cpp,c++,ld,...}` to links installed by `llvm`
+  - `llvm-base` - Installs links in `/usr/bin/{cc,cpp,c++,ld,...}` to links installed by `llvm` **Install this one to pull in `llvm` and `llvm-morello`**
   - `llvm` - Installs links in `/usr/local64/bin` to scripts installed by `llvm-morello`
   - `llvm-morello` - The actual compiler (scripts to runs tools installed as `<tool>-morello` and real tools in `/usr/local64/llvm-morello/bin`)
   - `gdb` - Meta package that install a CHERI-aware GDB debugger
@@ -69,6 +69,14 @@ CheriBSD: {
   enabled: yes,
   priority: 1
 }
+```
+
+In the examples below the ABI string appears twice on the command line. Once to set the ABI variable (overriding the system ABI) and once for the repository directory.  You can get the current values for your running system with the `config abi` subcommand of the appropriate pkg variant.  E.g.,:
+```
+$ pkg64c config abi
+CheriBSD:20250301:aarch64c
+$ pkg64 config abi
+CheriBSD:20250301:aarch64
 ```
 
 To download a pure-capability version of sudo, run the following command:
@@ -124,11 +132,11 @@ To use the packages, copy the two repo directories to the Morello system and put
 
 First, initialize repository metadata:
 ```
-$ pkg64 repo /var/pkg/repo64
-Creating repository in /var/pkg/repo64: 100%
+$ pkg64 repo /var/pkg/CheriBSD:20250301:aarch64
+Creating repository in /var/pkg/CheriBSD:20250301:aarch64: 100%
 Packing files for repository: 100%
-$ pkg64c repo /var/pkg/repo64c
-Creating repository in /var/pkg/repo64c: 100%
+$ pkg64c repo /var/pkg/CheriBSD:20250301:aarch64c
+Creating repository in /var/pkg/CheriBSD:20250301:aarch64c: 100%
 Packing files for repository: 100%
 ```
 
