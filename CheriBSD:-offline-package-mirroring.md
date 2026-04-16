@@ -1,10 +1,10 @@
 # CheriBSD: offline package mirroring
 
-The CHERI project provides Morello packages built from the [CheriBSD ports collection](https://github.com/CTSRD-CHERI/cheribsd-ports) on https://pkg.cheribsd.org.  This works well enough of most cases, but sometimes a Morello box can't be connected to the Internet and needs packages.  This page describes how to create and use offline mirrors of packages as well as describing how to install the packages the CheriBSD installer would provide if they were available.
+The CHERI project provides Morello packages built from the [CheriBSD ports collection](https://github.com/CTSRD-CHERI/cheribsd-ports) on https://pkg.cheribsd.org.  This works well enough of most cases, but sometimes a Morello box can't be connected to the Internet and needs packages.  This page describes how to create and use offline mirrors of packages as well as describing how to install the packages the CheriBSD installer would provide if they were available.  You can follow the steps to create the mirrors on FreeBSD, Linux or macOS.
 
 ## The pkg tool
 
-FreeBSD packages are managed by a tool called "pkg".  In addition to managing the installation of packages from a repository, it contains the tools to construct package repositories and to fetch sets of packages from another repository.  A patched version of pkg is currently required to download CheriBSD packages.  It is available at https://github.com/CTSRD-CHERI/pkg/tree/cheriabi.  You can build it as follows
+FreeBSD packages are managed by a tool called "pkg".  You can use pkg on FreeBSD, Linux or macOS to manage offline packages or install them in a rootfs directory of cross-compiled CheriBSD.  In addition to managing the installation of packages from a repository, it contains the tools to construct package repositories and to mirror sets of packages from another repository.  If you are not downloading from a CheriBSD system, you must build a patched version in order to download CheriBSD packages.  It is available at https://github.com/CTSRD-CHERI/pkg/tree/cheriabi.  You can build it as follows:
 
 ```
 $ git clone -b cheriabi https://github.com/CTSRD-CHERI/pkg.git
@@ -23,36 +23,25 @@ make[1]: Leaving directory '/local/scratch/bed22/pkg/scripts'
 $
 ```
 
-You can install the package with `make install` or simply use the binary `src/pkg`.
+You can install the package with `make install` or simply use the binary in place in `src/pkg`.
 
 ## Available packages
 
-CheriBSD includes four sets of packages:
- - aarch64c - pure-capability packages, managed with `pkg64c` (~10K packages)
- - aarch64 - hybrid packages, managed with `pkg64` (>20k packages)
- - aarch64cb - benchmark ABI packages, managed with `pkg64cb` (see [Early performance results from the prototype Morello microarchitecture](https://ctsrd-cheri.github.io/morello-early-performance-results/)
- - aarch64c-debug - pure-capability packages build without optimization and with debug info, managed with `pkg64c -r CheriBSD-debug` 
+You can find information about available packages at https://ctsrd-cheri.github.io/cheribsd-getting-started/packages/index.html
 
-Most users will be concerned with aarch64c and aarch64 and this guide focuses on them.
+The following packages may be of particular interest to offline users:
 
-
-### Packages of interest
-
-- aarch64c
+- aarch64c (managed by `pkg64c`)
   - `cheri-desktop` - Meta package which installs the main desktop
   - `cheri-vm-support` - Supporting bits for the bhyve VM
-- aarch64
+- aarch64 (managed by `pkg64`)
   - `cheri-desktop-hybrid-extras` - Meta package which installs desktop bits that aren't ported to CHERI yet
-  - `llvm-base` - Installs links in `/usr/bin/{cc,cpp,c++,ld,...}` to links installed by `llvm` **Install this one to pull in `llvm` and `llvm-morello`**
-  - `llvm` - Installs links in `/usr/local64/bin` to scripts installed by `llvm-morello`
-  - `llvm-morello` - The actual compiler (scripts to runs tools installed as `<tool>-morello` and real tools in `/usr/local64/llvm-morello/bin`)
-  - `gdb` - Meta package that install a CHERI-aware GDB debugger
 
 The desktop installation step in the installer installs both `cheri-desktop` and `cheri-desktop-hybrid-extras`. It also prompts to add users to the `video` group.  You must do this or no one will be able to log in to the GUI.
 
 The VM support installation step installs `cheri-vm-support`.
 
-## Fetching packages
+## Fetching packages on an external host
 
 First, create a working directory and change into it (you will be creating configuration, repository, and database directories here).
 
@@ -81,7 +70,7 @@ CheriBSD:20250301:aarch64
 
 To download a pure-capability version of sudo, run the following command:
 ```
-$ ASSUME_ALWAYS_YES=yes INSTALL_AS_USER=yes ABI=CheriBSD:20250301:aarch64c PKG_DBDIR=`pwd`/db64c ../pkg/src/pkg -R repos/ fetch -o CheriBSD:20250301:aarch64c -d sudo
+$ INSTALL_AS_USER=yes ABI=CheriBSD:20250301:aarch64c PKG_DBDIR=`pwd`/db64c ../pkg/src/pkg -R repos/ fetch -y -o CheriBSD:20250301:aarch64c -d sudo
 Updating CheriBSD repository catalogue...
 Fetching meta.conf: 100%     179 B   0.2 kB/s    00:01    
 Fetching data: 100%  2756 KiB   2.8 MB/s    00:01    
@@ -101,7 +90,7 @@ Fetching sudo-1.9.14p3: 100%   622 KiB 636.7 kB/s    00:01
 
 Likewise, to download the toolchain packages run:
 ```
-$ ASSUME_ALWAYS_YES=yes INSTALL_AS_USER=yes ABI=CheriBSD:20250301:aarch64 PKG_DBDIR=`pwd`/db64 ../pkg/src/pkg -R repos/ fetch -o CheriBSD:20250301:aarch64 -d llvm-base
+$ INSTALL_AS_USER=yes ABI=CheriBSD:20250301:aarch64 PKG_DBDIR=`pwd`/db64 ../pkg/src/pkg -R repos/ fetch -y -o CheriBSD:20250301:aarch64 -d llvm-base
 Updating CheriBSD repository catalogue...
 Fetching meta.conf: 100%     179 B   0.2 kB/s    00:01    
 Fetching data: 100%  7217 KiB   7.4 MB/s    00:01    
@@ -126,7 +115,7 @@ Fetching llvm-17,1: 100%    11 KiB  11.7 kB/s    00:01
 
 Note that it is possible to fetch all available packages by replacing the list of packages with `-a`, but this is 6GiB for pure-capability packages and 67GiB for hybrid packages.
 
-## Using the downloaded packages
+## Using the downloaded packages on CheriBSD/Morello
 
 To use the packages, copy the two repo directories to the Morello system and put them somewhere.  In the example below they are in `/var/pkg`.
 
