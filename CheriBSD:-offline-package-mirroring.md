@@ -2,10 +2,10 @@ The CHERI project provides Morello packages built from the [CheriBSD ports colle
 
 ## The pkg tool
 
-FreeBSD packages are managed by a tool called "pkg".  You can use pkg on FreeBSD, Linux or macOS to manage offline packages or install them in a rootfs directory of cross-compiled CheriBSD.  In addition to managing the installation of packages from a repository, it contains the tools to construct package repositories and to mirror sets of packages from another repository.  If you are not downloading from a CheriBSD system, you must build a patched version in order to download CheriBSD packages.  It is available at https://github.com/CTSRD-CHERI/pkg/tree/cheriabi.  You can build it as follows:
+FreeBSD packages are managed by a tool called "pkg".  You can use pkg on FreeBSD, Linux or macOS to manage offline packages or install them in a rootfs directory of cross-compiled CheriBSD.  In addition to managing the installation of packages from a repository, it contains the tools to construct package repositories and to mirror sets of packages from another repository.  If you are not downloading from a CheriBSD system, you must pkg 2.7.4 (Note: not yet published 2025-04-16) or newer.  It is available at https://github.com/CTSRD-CHERI/pkg/tree/cheriabi.  You can build the latest version it as follows:
 
 ```
-$ git clone -b cheriabi https://github.com/CTSRD-CHERI/pkg.git
+$ git clone https://github.com/freebsd/pkg.git
 $ cd pkg
 $ ./configure
 Host System...x86_64-pc-linux-gnu
