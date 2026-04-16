@@ -1,5 +1,3 @@
-# CheriBSD: offline package mirroring
-
 The CHERI project provides Morello packages built from the [CheriBSD ports collection](https://github.com/CTSRD-CHERI/cheribsd-ports) on https://pkg.cheribsd.org.  This works well enough of most cases, but sometimes a Morello box can't be connected to the Internet and needs packages.  This page describes how to create and use offline mirrors of packages as well as describing how to install the packages the CheriBSD installer would provide if they were available.  You can follow the steps to create the mirrors on FreeBSD, Linux or macOS.
 
 ## The pkg tool
