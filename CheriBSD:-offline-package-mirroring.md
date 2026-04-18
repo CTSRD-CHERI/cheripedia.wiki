@@ -1,8 +1,8 @@
-The CHERI project provides Morello packages built from the [CheriBSD ports collection](https://github.com/CTSRD-CHERI/cheribsd-ports) on https://pkg.cheribsd.org.  This works well enough of most cases, but sometimes a Morello box can't be connected to the Internet and needs packages.  This page describes how to create and use offline mirrors of packages as well as describing how to install the packages the CheriBSD installer would provide if they were available.  You can follow the steps to create the mirrors on FreeBSD, Linux or macOS.
+The CHERI project provides Morello packages built from the [CheriBSD ports collection](https://github.com/CTSRD-CHERI/cheribsd-ports) on [pkg.CheriBSD.org](https://pkg.cheribsd.org/).  This works well enough of most cases, but sometimes a Morello box can't be connected to the Internet and needs packages.  This page describes how to create and use offline mirrors of packages as well as describing how to install the packages the CheriBSD installer would provide if they were available.  You can follow the steps to create the mirrors on FreeBSD, Linux or macOS.
 
 ## The pkg tool
 
-FreeBSD packages are managed by a tool called "pkg".  You can use pkg on FreeBSD, Linux or macOS to manage offline packages or install them in a rootfs directory of cross-compiled CheriBSD.  In addition to managing the installation of packages from a repository, it contains the tools to construct package repositories and to mirror sets of packages from another repository.  If you are not downloading from a CheriBSD system, you must use pkg 2.7.4 or newer ([Latest releases](https://github.com/freebsd/pkg/releases)).  You can build the latest version it as follows:
+FreeBSD packages are managed by a tool called "pkg".  You can use pkg on FreeBSD, Linux or macOS to manage offline packages or install them in a rootfs directory of cross-compiled CheriBSD.  In addition to managing the installation of packages from a repository, it contains the tools to construct package repositories and to mirror sets of packages from another repository.  If you are not downloading from a CheriBSD system, you must use pkg 2.7.4 or newer ([latest releases](https://github.com/freebsd/pkg/releases)).  You can build the latest version it as follows:
 
 ```
 $ git clone https://github.com/freebsd/pkg.git
@@ -26,7 +26,7 @@ You can install the package with `make install` or simply use the binary in plac
 
 ## Available packages
 
-You can find information about available packages at https://ctsrd-cheri.github.io/cheribsd-getting-started/packages/index.html
+You can find information about available packages in the [Getting Started with CheriBSD](https://ctsrd-cheri.github.io/cheribsd-getting-started/packages/) guide.
 
 The following packages may be of particular interest to offline users:
 
