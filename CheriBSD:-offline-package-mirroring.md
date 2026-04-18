@@ -58,15 +58,13 @@ CheriBSD: {
 }
 ```
 
-In the examples below the ABI string appears twice on the command line. Once to set the ABI variable (overriding the system ABI) and once for the repository directory.  You can get the current values for your running system with the `config abi` subcommand of the appropriate pkg variant.  E.g.,:
+In the examples below the ABI string appears twice on the command line. Once to set the ABI variable (overriding the system ABI) and once for the repository directory.  You can find the value of ABI corresponding to your CheriBSD version at [pkg.CheriBSD.org](https://pkg.cheribsd.org/) (e.g., `CheriBSD:20250301:aarch64c` and `CheriBSD:20250301:aarch64` for pkg64c and pkg64 package managers, respectively, on the 25.03 release). Alternatively, you can execute the following command on your CheriBSD host to read the date part of ABI and later use it in the ABI strings `CheriBSD:<date>:aarch64c` and `CheriBSD:<date>:aarch64`:
 ```
-$ pkg64c config abi
-CheriBSD:20250301:aarch64c
-$ pkg64 config abi
-CheriBSD:20250301:aarch64
+$ grep '^#define __CheriBSD_version' /usr/include/sys/param.h
+#define __CheriBSD_version 20250301
 ```
 
-To download a pure-capability version of sudo, run the following command:
+To download a pure-capability version of sudo, run the following command on the external host connected to the Internet:
 ```
 $ INSTALL_AS_USER=yes ABI=CheriBSD:20250301:aarch64c PKG_DBDIR=`pwd`/db64c ../pkg/src/pkg -R repos/ fetch -y -o CheriBSD:20250301:aarch64c -d sudo
 Updating CheriBSD repository catalogue...
