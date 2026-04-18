@@ -6,6 +6,7 @@ FreeBSD packages are managed by a tool called "pkg".  You can use pkg on FreeBSD
 
 ```
 $ git clone https://github.com/freebsd/pkg.git
+$ git checkout 2.7.4
 $ cd pkg
 $ ./configure
 Host System...x86_64-pc-linux-gnu
@@ -66,7 +67,13 @@ $ grep '^#define __CheriBSD_version' /usr/include/sys/param.h
 
 To download a pure-capability version of sudo, run the following command on the external host connected to the Internet:
 ```
-$ INSTALL_AS_USER=yes ABI=CheriBSD:20250301:aarch64c PKG_DBDIR=`pwd`/db64c ../pkg/src/pkg -R repos/ fetch -y -o CheriBSD:20250301:aarch64c -d sudo
+INSTALL_AS_USER=yes \
+    PKG_DBDIR=`pwd`/db64c \
+    ABI=CheriBSD:20250301:aarch64c \
+    ../pkg/src/pkg -R repos/ fetch -y -o CheriBSD:20250301:aarch64c -d sudo
+```
+Example output:
+```
 Updating CheriBSD repository catalogue...
 Fetching meta.conf: 100%     179 B   0.2 kB/s    00:01    
 Fetching data: 100%  2756 KiB   2.8 MB/s    00:01    
@@ -86,7 +93,13 @@ Fetching sudo-1.9.14p3: 100%   622 KiB 636.7 kB/s    00:01
 
 Likewise, to download the toolchain packages run:
 ```
-$ INSTALL_AS_USER=yes ABI=CheriBSD:20250301:aarch64 PKG_DBDIR=`pwd`/db64 ../pkg/src/pkg -R repos/ fetch -y -o CheriBSD:20250301:aarch64 -d llvm-base
+INSTALL_AS_USER=yes \
+    PKG_DBDIR=`pwd`/db64 \
+    ABI=CheriBSD:20250301:aarch64 \
+    ../pkg/src/pkg -R repos/ fetch -y -o CheriBSD:20250301:aarch64 -d llvm-base
+```
+Example output:
+```
 Updating CheriBSD repository catalogue...
 Fetching meta.conf: 100%     179 B   0.2 kB/s    00:01    
 Fetching data: 100%  7217 KiB   7.4 MB/s    00:01    
@@ -125,7 +138,7 @@ Creating repository in /var/pkg/CheriBSD:20250301:aarch64c: 100%
 Packing files for repository: 100%
 ```
 
-Now create the directories `/usr/local/etc/pkg/repos` and `/usr/local64/etc/pkg/repos` and create a file named CheriBSD-local.conf in each of them with the following contents:
+Now create the directories `/usr/local/etc/pkg/repos` and `/usr/local64/etc/pkg/repos` and create files `/usr/local/etc/pkg/repos/CheriBSD-local.conf`, `/usr/local64/etc/pkg/repos/CheriBSD-local.conf` in them with the following contents:
 ```
 CheriBSD-local: {
   url: "file://var/pkg/${ABI}",
