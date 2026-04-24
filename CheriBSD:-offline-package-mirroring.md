@@ -129,7 +129,7 @@ Note that it is possible to fetch all available packages by replacing the list o
 
 ### Repo metadata and bootstrapping
 
-Before you transfer your newly downloaded packages, you will need to create or update package metadata and add a symlink to the `pkg` package so the bootstrapping process can find it.  For the first part, run the `pkg repo` command on the repository directory:
+Before you transfer your newly downloaded packages to your disconnected host, you will need to create or update package metadata and add a symlink to the `pkg` package so the bootstrapping process can find it.  For the first part, run the `pkg repo` command on the repository directory:
 ```
 $ ../pkg/src/pkg repo CheriBSD\:20250301\:aarch64
 ```
@@ -140,7 +140,7 @@ Creating repository in CheriBSD:20250301:aarch64: 100%
 Packing files for repository: 100%
 ```
 
-For the second part, examine the All directory in the repository for the latest package, currently `pkg-1.20.5_1.pkg` then create a directory and symlink as follows:
+For the second part, examine the `All` directory in the repository for the latest package, currently `pkg-1.20.5_1.pkg` then create a directory and symlink as follows:
 ```
 mkdir -p CheriBSD\:20250301\:aarch64/Latest
 ln -s ../All/pkg-1.20.5_1.pkg CheriBSD\:20250301\:aarch64/Latest/pkg.pkg
