@@ -127,21 +127,32 @@ Fetching llvm-17,1: 100%    11 KiB  11.7 kB/s    00:01
 
 Note that it is possible to fetch all available packages by replacing the list of packages with `-a`, but this is 6GiB for pure-capability packages and 67GiB for hybrid packages.
 
+### Repo metadata and bootstrapping
+
+Before you transfer your newly downloaded packages, you will need to create or update package metadata and add a symlink to the `pkg` package so the bootstrapping process can find it.  For the first part, run the `pkg repo` command on the repository directory:
+```
+$ ../pkg/src/pkg repo CheriBSD\:20250301\:aarch64
+```
+
+Which will produce output like:
+```
+Creating repository in CheriBSD:20250301:aarch64: 100%
+Packing files for repository: 100%
+```
+
+For the second part, examine the All directory in the repository for the latest package, currently `pkg-1.20.5_1.pkg` then create a directory and symlink as follows:
+```
+mkdir -p CheriBSD\:20250301\:aarch64/Latest
+ln -s ../All/pkg-1.20.5_1.pkg CheriBSD\:20250301\:aarch64/Latest/pkg.pkg
+```
+
+Do the above for both repositories. 
+
 ## Using the downloaded packages on CheriBSD/Morello
 
 To use the packages, copy the two repo directories to the Morello system and put them somewhere.  In the example below they are in `/var/pkg`.
 
-First, initialize repository metadata:
-```
-$ pkg64 repo /var/pkg/CheriBSD:20250301:aarch64
-Creating repository in /var/pkg/CheriBSD:20250301:aarch64: 100%
-Packing files for repository: 100%
-$ pkg64c repo /var/pkg/CheriBSD:20250301:aarch64c
-Creating repository in /var/pkg/CheriBSD:20250301:aarch64c: 100%
-Packing files for repository: 100%
-```
-
-Now create the directories `/usr/local/etc/pkg/repos` and `/usr/local64/etc/pkg/repos` and create files `/usr/local/etc/pkg/repos/CheriBSD-local.conf`, `/usr/local64/etc/pkg/repos/CheriBSD-local.conf` in them with the following contents:
+Next create the directories `/usr/local/etc/pkg/repos` and `/usr/local64/etc/pkg/repos` and create files `/usr/local/etc/pkg/repos/CheriBSD-local.conf`, `/usr/local64/etc/pkg/repos/CheriBSD-local.conf` in them with the following contents:
 ```
 CheriBSD-local: {
   url: "file:///var/pkg/${ABI}",
@@ -151,6 +162,6 @@ CheriBSD-local: {
 }
 CheriBSD: { enabled: no }
 ```
-This enables the local repositories and disables the remote ones.
+This enables the local repositories and disables the remote ones.  If typing by hand, note that the syntax is quite fussy.  For example  `yes` must not be quoted and `file:///...` requires three `/` characters in a row after `file:` the package bootstrapping process will eat the first path component.
 
 You can now use `pkg64` and `pkg64c` as usual.
