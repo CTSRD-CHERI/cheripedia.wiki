@@ -40,6 +40,8 @@ The desktop installation step in the installer installs both `cheri-desktop` and
 
 The VM support installation step installs `cheri-vm-support`.
 
+**Note that in is essential that your package repository contain the `pkg` package as the base system contains only a small wrapper for the purpose of bootstrapping the `pkg` tool.**
+
 ## Fetching packages on an external host
 
 First, create a working directory and change into it (you will be creating configuration, repository, and database directories here).
@@ -65,58 +67,59 @@ $ grep '^#define __CheriBSD_version' /usr/include/sys/param.h
 #define __CheriBSD_version 20250301
 ```
 
-To download a pure-capability version of sudo, run the following command on the external host connected to the Internet:
+To download a pure-capability version of the pkg command sudo, run the following command on the external host connected to the Internet:
 ```
-INSTALL_AS_USER=yes \
-    PKG_DBDIR=`pwd`/db64c \
-    ABI=CheriBSD:20250301:aarch64c \
-    ../pkg/src/pkg -R repos/ fetch -y -o CheriBSD:20250301:aarch64c -d sudo
+../pkg/src/pkg -R repos/ \
+    -o ABI=CheriBSD:20250301:aarch64c \
+    -o INSTALL_AS_USER=yes \
+    -o PKG_DBDIR=`pwd`/db64c \
+    fetch -y -o CheriBSD:20250301:aarch64c -d pkg sudo
 ```
 Example output:
 ```
 Updating CheriBSD repository catalogue...
-Fetching meta.conf: 100%     179 B   0.2 kB/s    00:01    
-Fetching data: 100%  2756 KiB   2.8 MB/s    00:01    
-Processing entries: 100%
-CheriBSD repository update completed. 10062 packages processed.
+CheriBSD repository is up to date.
 All repositories are up to date.
 The following packages will be fetched:
 
 New packages to be FETCHED:
-        sudo: 1.9.14p3 (622 KiB: 100.00% of the 622 KiB to download)
+        pkg: 1.20.5_1 (9 MiB: 93.38% of the 9 MiB to download)
+        sudo: 1.9.14p3 (622 KiB: 6.62% of the 9 MiB to download)
 
-Number of packages to be fetched: 1
+Number of packages to be fetched: 2
 
-622 KiB to be downloaded.
+The process will require 9 MiB more space.
+9 MiB to be downloaded.
+Fetching pkg-1.20.5_1: 100%  8774 KiB   9.0 MB/s    00:01    
 Fetching sudo-1.9.14p3: 100%   622 KiB 636.7 kB/s    00:01    
 ```
 
-Likewise, to download the toolchain packages run:
+Likewise, to download the pkg and toolchain packages run:
 ```
-INSTALL_AS_USER=yes \
-    PKG_DBDIR=`pwd`/db64 \
-    ABI=CheriBSD:20250301:aarch64 \
-    ../pkg/src/pkg -R repos/ fetch -y -o CheriBSD:20250301:aarch64 -d llvm-base
+../pkg/src/pkg -R repos/ \
+    -o ABI=CheriBSD:20250301:aarch64 \
+    -o INSTALL_AS_USER=yes \
+    -o PKG_DBDIR=`pwd`/db64 \
+    fetch -y -o CheriBSD:20250301:aarch64 -d pkg llvm-base
 ```
 Example output:
 ```
 Updating CheriBSD repository catalogue...
-Fetching meta.conf: 100%     179 B   0.2 kB/s    00:01    
-Fetching data: 100%  7217 KiB   7.4 MB/s    00:01    
-Processing entries: 100%
-CheriBSD repository update completed. 26574 packages processed.
+CheriBSD repository is up to date.
 All repositories are up to date.
 The following packages will be fetched:
 
 New packages to be FETCHED:
-        llvm: 17,1 (11 KiB: 0.01% of the 116 MiB to download)
-        llvm-base: 20240315 (1 KiB: 0.00% of the 116 MiB to download)
-        llvm-morello: 17.0.d20260205_3 (116 MiB: 99.99% of the 116 MiB to download)
+        llvm: 17,1 (11 KiB: 0.01% of the 125 MiB to download)
+        llvm-base: 20240315 (1 KiB: 0.00% of the 125 MiB to download)
+        llvm-morello: 17.0.d20260205_3 (116 MiB: 92.97% of the 125 MiB to download)
+        pkg: 1.20.5_1 (9 MiB: 7.02% of the 125 MiB to download)
 
-Number of packages to be fetched: 3
+Number of packages to be fetched: 4
 
-The process will require 116 MiB more space.
-116 MiB to be downloaded.
+The process will require 125 MiB more space.
+125 MiB to be downloaded.
+Fetching pkg-1.20.5_1: 100%  8961 KiB   9.2 MB/s    00:01    
 Fetching llvm-base-20240315: 100%    1056 B   1.1 kB/s    00:01    
 Fetching llvm-morello-17.0.d20260205_3: 100%   116 MiB 121.5 MB/s    00:01    
 Fetching llvm-17,1: 100%    11 KiB  11.7 kB/s    00:01    
