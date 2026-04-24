@@ -144,7 +144,7 @@ Packing files for repository: 100%
 Now create the directories `/usr/local/etc/pkg/repos` and `/usr/local64/etc/pkg/repos` and create files `/usr/local/etc/pkg/repos/CheriBSD-local.conf`, `/usr/local64/etc/pkg/repos/CheriBSD-local.conf` in them with the following contents:
 ```
 CheriBSD-local: {
-  url: "file://var/pkg/${ABI}",
+  url: "file:///var/pkg/${ABI}",
   mirror_type: "none",
   enabled: yes,
   priority: 1
