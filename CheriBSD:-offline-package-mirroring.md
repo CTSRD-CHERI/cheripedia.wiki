@@ -67,7 +67,7 @@ $ grep '^#define __CheriBSD_version' /usr/include/sys/param.h
 #define __CheriBSD_version 20250301
 ```
 
-To download a pure-capability version of the pkg command sudo, run the following command on the external host connected to the Internet:
+A package repository must always include a package for the pkg package manager itself. To download pure-capability versions of `pkg` and `sudo`, run the following command on the external host connected to the Internet:
 ```
 ../pkg/src/pkg -R repos/ \
     -o ABI=CheriBSD:20250301:aarch64c \
