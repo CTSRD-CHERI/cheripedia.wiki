@@ -6,8 +6,8 @@ FreeBSD packages are managed by a tool called "pkg".  You can use pkg on FreeBSD
 
 ```
 $ git clone https://github.com/freebsd/pkg.git
-$ git checkout 2.7.4
 $ cd pkg
+$ git checkout 2.7.4
 $ ./configure
 Host System...x86_64-pc-linux-gnu
 Build System...x86_64-pc-linux-gnu
