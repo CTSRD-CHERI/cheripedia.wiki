@@ -97,3 +97,7 @@ An earlier version of the ACL syntax used a more verbose encoding.  In this enco
   { "subject": { "name": "*" }, "permissions": "x", "object": {"name": "two", "type": "compartment" } }
 ]
 ```
+
+# Future Work
+
+- It may be desirable to add a "sections" list when composing compartments to permit assigning entire output sections to a compartment.  An example of this might be the `.init`, `.fini`, `.ctor`, `.dtor`, `.init_array`, and `.fini_array` sections which should probably be assigned to the compartment in static binaries that uses those.
