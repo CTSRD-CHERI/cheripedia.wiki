@@ -326,19 +326,9 @@ Additional DDB commands implemented in kernel-c18n are:
 
 The kernel-c18n branch includes the following example compartmentalization policies:
 
-* TCB:
+* GENERIC-MORELLO-PURECAP-COMPARTMENTS kernel:
 
-  * [sys/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json)
-  * [sys/kern/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/kern/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json)
-  * [sys/libkern/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/libkern/executive.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json)
-
-* libkern:
-
-  * [sys/libkern/kernel.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/libkern/kernel.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json)
-
-* The rest of kernel:
-
-  * [sys/kern/kernel.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/kern/kernel.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json)
+  * [sys/arm64/conf/policy.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json](https://github.com/CTSRD-CHERI/cheribsd/blob/kernel-c18n/sys/arm64/conf/policy.GENERIC-MORELLO-PURECAP-COMPARTMENTS.json)
 
 * zlib kernel module:
 
