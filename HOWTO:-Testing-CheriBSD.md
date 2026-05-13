@@ -37,9 +37,8 @@ field at the bottom of the block.
 
 Before any of the test blocks below, you need a working Morello board, a
 workstation to write the USB image and drive the management console, and (for
-the full installation test and everything after it) a wired Internet
-connection to the board.
-
+the full installation test and everything after it) an Internet connected network
+.
 ### 0.1 Hardware and cabling
 
 - [ ] Morello board powered and connected to the workstation via the
@@ -51,9 +50,9 @@ connection to the board.
 - [ ] Ethernet cable attached to the board and to a network that provides
       DHCP and outbound Internet access.
 - [ ] At least one USB stick of 8&nbsp;GiB or larger, dedicated to the
-      installer image (its contents will be destroyed).
+      installer image.
 - [ ] Terminal emulator on the workstation that can speak to two USB serial
-      ports (e.g. `cu`, `tio`, `minicom`, `screen`, PuTTY).
+      ports (e.g. `cu`, `tio`, `minicom`, `screen`, PuTTY or Serial on macOS).
 
 ### 0.2 Image acquisition
 
@@ -112,8 +111,7 @@ be possible to complete this block on an air-gapped board.
 - [ ] At the installer menu, select **Install**.
 - [ ] Set the hostname (record value): __________________________________
 - [ ] Select system components. Accept the defaults for an image-only test.
-- [ ] Partition the internal disk using **Auto (UFS)** or **Auto (ZFS)**
-      &mdash; note which you chose: __________________________________
+- [ ] Partition the internal disk using **Auto (ZFS)**
 - [ ] Set the `root` password.
 - [ ] At the **Network Configuration** screen, **Skip** network setup.
 - [ ] At the **Desktop Environment** prompt, answer **No**.
@@ -142,15 +140,14 @@ be possible to complete this block on an air-gapped board.
 
 ### 1.2 Full installation (Desktop + Virtualization)
 
-Run this **after** §1.1 has passed at least once. This block reinstalls the
-system from the same image with network access enabled and both add-on
+The full test installs the system from the same image but with network access enabled and both add-on
 package sets selected.
 
 - [ ] Reconnect Ethernet.
 - [ ] Re-insert the USB stick and power-cycle the board.
-- [ ] Enter the UEFI boot menu and boot the USB installer (as in §1.1).
-- [ ] Start a new install. Wipe the disk used in §1.1.
-- [ ] Set the hostname, root password, and disk layout as before.
+- [ ] Enter the UEFI boot menu and boot the USB installer.
+- [ ] Start a new install. Wipe the disk used in .
+- [ ] Set the hostname, root password, and disk layout as in §1.1.
 - [ ] At the **Network Configuration** screen, configure the wired interface
       (`DHCP` is normally correct). Record the assigned IP:
       __________________________________
