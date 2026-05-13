@@ -18,3 +18,4 @@ Welcome to the cheripedia wiki, a less formal venue for CHERI documentation than
 * [Bridged QEMU Networking](HOWTO%3A-Bridged-Qemu-Networking)
 * [Run CheriBSD and Toooba on VCU118](HOWTO%3A-Run-CheriBSD-and-Toooba-on-VCU118)
 * [Tools for when the going gets rough (compiler crashes, raw capability bits, &c)](Tools-for-when-the-going-gets-rough)
+* [Testing CheriBSD](HOWTO%3A-Test-CheriBSD)
