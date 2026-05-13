@@ -1,4 +1,4 @@
-The testing of desktop operating systems is a difficult matter,
+The testing of desktop operating systems is a difficult matter,\
 It isn't just one of your holiday games;
 &mdash; Apologies to T.S. Eliot
 
