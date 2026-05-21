@@ -291,7 +291,7 @@ Additional DDB commands implemented in kernel-c18n are:
   ```
   sudo bhyve \
     -G 1234 \
-    -m 1G \
+    -m 2G \
     -c 1 \
     -s 0,hostbridge \
     -s 1,virtio-blk,$HOME/cheri-kernel-c18n/output/cheribsd-morello-purecap.img \
